@@ -10,7 +10,8 @@ ora148/
 ├── index.html              דף הנחיתה (תוכן + מבנה סמנטי + Schema)
 ├── privacy.html            תבנית מדיניות פרטיות (דורשת השלמה משפטית)
 ├── accessibility.html      תבנית הצהרת נגישות (דורשת השלמה)
-├── api/lead.js             פונקציית serverless לקליטת לידים (ולידציה + העברה ל-Webhook)
+├── api/_lead-core.js       לוגיקת הלידים (ולידציה, ספאם, העברה ל-Webhook), משותפת לכל הפלטפורמות
+├── api/lead.js             מתאם ל-Vercel
 ├── assets/
 │   ├── css/main.css        Design tokens + קומפוננטות + סקשנים (מתועד בראש הקובץ)
 │   ├── js/config.js        ← כל ההגדרות העסקיות: וואטסאפ, endpoint, מזהי מעקב
@@ -33,7 +34,15 @@ python3 -m http.server 8080      # או: npx serve .
 בשרת סטטי מקומי אין API. לכן שליחת הטופס תציג **הודעת שגיאה** עם טלפון ווואטסאפ, וזו התנהגות מכוונת: הדף לא מציג הצלחה מזויפת.
 כדי להריץ גם את ה-API מקומית: `npx vercel dev`.
 
-## העלאה ל-Production (Vercel, מומלץ)
+## העלאה ל-Production: Netlify (מחובר כרגע לריפו)
+
+הריפו כבר מחובר ל-Netlify (האתר `dancing-kringle-781820`) ומפרסם את תיקיית השורש. לכן דף הנחיתה זמין בכתובת **`/ora148/`**.
+
+1. `netlify.toml` בשורש הריפו מנתב `POST /api/lead` לפונקציה `netlify/functions/lead.js`, שמשתמשת באותה לוגיקה בדיוק (`ora148/api/_lead-core.js`). הקובץ לא משנה את הגדרות ה-build הקיימות.
+2. ב-Netlify: Site configuration → Environment variables → מוסיפים `LEAD_WEBHOOK_URL` (ואופציונלית `LEAD_WEBHOOK_SECRET` ו-`ALLOWED_ORIGIN`), ואז מריצים Deploy מחדש.
+3. כדי שדף הנחיתה יהיה הדף הראשי של הדומיין: אפשר להגדיר Publish directory = `ora148` (ואז להעביר את `netlify.toml` ואת `netlify/` לתוך `ora148` ולעדכן את הנתיבים), או ליצור אתר Netlify נפרד לדף הנחיתה. ההחלטה קשורה לשאלה מה קורה לאתר הקיים בשורש.
+
+## העלאה ל-Production: Vercel (חלופה)
 
 1. מייבאים את הריפו ב-Vercel ומגדירים **Root Directory = `ora148`**. אין צורך ב-Build Command.
 2. ב-Settings → Environment Variables מגדירים:
@@ -49,7 +58,7 @@ python3 -m http.server 8080      # או: npx serve .
 
 ## טופס ואינטגרציות
 
-**זרימת ליד:** טופס → `POST /api/lead` → ולידציה בשרת → `LEAD_WEBHOOK_URL` → CRM.
+**זרימת ליד:** טופס → `POST /api/lead` → (Netlify Function או Vercel Function) → ולידציה בשרת → `LEAD_WEBHOOK_URL` → CRM.
 
 מה נשלח ל-Webhook:
 ```json
@@ -88,7 +97,8 @@ python3 -m http.server 8080      # או: npx serve .
   - ההערה היחידה בנגישות בדסקטופ היא false positive: הכלי מודד את הניווט הלבן מול רקע הדף, אבל בפועל הוא מוצג מעל תמונת ה-Hero הכהה.
   - **LCP במובייל לא עומד עדיין ביעד של 2.5s בבדיקה המקומית.** צריך למדוד שוב אחרי פריסה (PageSpeed Insights) עם דחיסה ו-CDN.
 - Playwright: תפריט מובייל (פתיחה, Esc, מלכודת פוקוס), טאבים עם מקלדת (RTL), FAQ, בחירה מוקדמת של דירה בטופס, ולידציה, מצב שגיאה, מצב הצלחה (עם endpoint מדומה), ובלי שגיאות JS בקונסול.
-- `api/lead.js`: נבדקו 405, 503 (בלי webhook), 422 (טלפון לא תקין או בלי הסכמה), 400 (honeypot), ו-200 עם העברה ל-webhook.
+- מתאמי Vercel ו-Netlify: נבדקו 405, 503 (בלי webhook), 400 (JSON שבור או honeypot), 422 (שדות לא תקינים), ו-200 עם העברה ל-webhook (כולל גוף בקידוד base64 ב-Netlify).
+- Deploy Preview ב-Netlify נבנה בהצלחה. לא יכולתי לפתוח אותו מסביבת העבודה, ולכן לא נבדק שם בדפדפן.
 - **לא נבדק:** קורא מסך אמיתי (NVDA/VoiceOver), Safari/iOS אמיתי, ושליחה ל-CRM אמיתי.
 
 ## ✅ לפני העלייה לאוויר: פרטים הדורשים השלמה
