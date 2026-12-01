@@ -112,7 +112,7 @@ export function initLeadForm() {
     if (f.website.value) { showError(MESSAGES.network); return; }
     if (Date.now() - renderedAt < CONFIG.minFillTimeMs) { showError(MESSAGES.tooFast); return; }
 
-    if (!CONFIG.formEndpoint) { showError(MESSAGES.network); return; }
+    if (CONFIG.formProvider !== 'netlify' && !CONFIG.formEndpoint) { showError(MESSAGES.network); return; }
 
     const name = f.name.value.trim();
     const payload = {
@@ -133,15 +133,31 @@ export function initLeadForm() {
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 15000);
-      const res = await fetch(CONFIG.formEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
-        signal: controller.signal
-      });
-      clearTimeout(timer);
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      if (CONFIG.formProvider === 'netlify') {
+        // Netlify Forms: urlencoded POST of the form's own fields (+ attribution hidden inputs)
+        const attribution = getAttribution();
+        Object.entries(attribution).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; });
+        f.phone.value = payload.phone;
+        const body = new URLSearchParams(new FormData(form)).toString();
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body,
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      } else {
+        const res = await fetch(CONFIG.formEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      }
       track('generate_lead', { form: 'lead', unit: payload.unit });
       showSuccess(name.split(' ')[0]);
     } catch (error) {

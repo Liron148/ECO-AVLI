@@ -735,7 +735,12 @@
         <div class="form-card" data-reveal>
           <h3 class="form-card__title">קבלו מחירון ותוכניות</h3>
           <p class="form-card__sub">נחזור אליכם לשיחה קצרה ונשלח את כל החומרים.</p>
-          <form class="form" id="lead-form" novalidate data-lead-form>
+          <form class="form" id="lead-form" name="lead" method="POST" data-netlify="true" netlify-honeypot="website" novalidate data-lead-form>
+            <input type="hidden" name="form-name" value="lead">
+            <!-- Attribution fields (filled by JS) so Netlify Forms stores them -->
+            <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign">
+            <input type="hidden" name="utm_term"><input type="hidden" name="utm_content"><input type="hidden" name="gclid">
+            <input type="hidden" name="fbclid"><input type="hidden" name="landing_page"><input type="hidden" name="referrer">
             <div class="field">
               <label for="f-name">שם מלא</label>
               <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="f-name-err">
@@ -771,12 +776,12 @@
             </div>
 
             <div class="check">
-              <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err">
+              <input id="f-consent" name="consent" type="checkbox" value="כן" required aria-describedby="f-consent-err">
               <label for="f-consent">קראתי ואני מסכים/ה ל<a class="text-link" href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> ולכך שיחזרו אליי בנוגע לפנייה.</label>
               <p class="field__error" id="f-consent-err" aria-live="polite"></p>
             </div>
             <div class="check">
-              <input id="f-marketing" name="marketing" type="checkbox">
+              <input id="f-marketing" name="marketing" type="checkbox" value="כן">
               <label for="f-marketing">אשמח לקבל עדכונים על פרויקטים נוספים (לא חובה).</label>
             </div>
 

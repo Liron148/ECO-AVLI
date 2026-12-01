@@ -58,6 +58,12 @@ python3 -m http.server 8080      # או: npx serve .
 
 ## טופס ואינטגרציות
 
+**ברירת מחדל: Netlify Forms** (`formProvider: 'netlify'` ב-`config.js`). כל ליד נשמר ב-Netlify תחת **Forms → lead**, כולל פרמטרי UTM.
+- אם לשונית Forms מבקשת, לוחצים **Enable form detection** ואז מריצים Deploy מחדש.
+- כדי לקבל כל ליד למייל: Forms → Form notifications → Add notification → Email notification.
+- כדי לעבור ל-CRM: משנים ל-`formProvider: 'webhook'` ומגדירים `LEAD_WEBHOOK_URL` (פרטים בהמשך).
+
+
 **זרימת ליד:** טופס → `POST /api/lead` → (Netlify Function או Vercel Function) → ולידציה בשרת → `LEAD_WEBHOOK_URL` → CRM.
 
 מה נשלח ל-Webhook:

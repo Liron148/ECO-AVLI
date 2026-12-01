@@ -9,8 +9,11 @@ export const CONFIG = {
   whatsappNumber: '972545410438',
   whatsappMessage: 'שלום, אשמח לקבל פרטים ומחירון על פרויקט ORA 148 בקפריסין',
 
-  /** Lead form endpoint. Default is the serverless function in /api/lead.js.
-   *  Set to '' to disable submission (the form then shows an error with direct-contact fallback). */
+  /** How leads are sent:
+   *  'netlify' — Netlify Forms (default on this site). Leads appear in Netlify → Forms and can be emailed
+   *              to you from Forms → Form notifications. No extra service needed.
+   *  'webhook' — POST JSON to formEndpoint (api/lead.js → LEAD_WEBHOOK_URL → CRM). */
+  formProvider: 'netlify',
   formEndpoint: '/api/lead',
 
   /** Minimum time (ms) between form render and submit — bots submit instantly. */
