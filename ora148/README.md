@@ -61,6 +61,7 @@ python3 -m http.server 8080      # או: npx serve .
 **ברירת מחדל: Netlify Forms** (`formProvider: 'netlify'` ב-`config.js`). כל ליד נשמר ב-Netlify תחת **Forms → lead**, כולל פרמטרי UTM.
 - אם לשונית Forms מבקשת, לוחצים **Enable form detection** ואז מריצים Deploy מחדש.
 - כדי לקבל כל ליד למייל: Forms → Form notifications → Add notification → Email notification.
+- כדי לשמור כל ליד גם בטבלת Google Sheets: `integrations/google-sheets-apps-script.js` (הוראות בראש הקובץ). המפתח הסודי לא נשמר בריפו.
 - כדי לעבור ל-CRM: משנים ל-`formProvider: 'webhook'` ומגדירים `LEAD_WEBHOOK_URL` (פרטים בהמשך).
 
 
