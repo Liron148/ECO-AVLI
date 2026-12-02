@@ -138,7 +138,6 @@ function initLens() {
 /* ================================================================== init */
 export async function init({ reduced }) {
   const tier = detectTier();
-  const fine = mq('(hover: hover) and (pointer: fine)');
   const mobile = mq('(max-width: 767px)');
 
   initHotspots();
@@ -174,26 +173,14 @@ export async function init({ reduced }) {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
 
-  if (fine) {
-    try {
-      await loadScript('assets/vendor/lenis.min.js');
-      const lenis = new window.Lenis({ lerp: 0.11, wheelMultiplier: 0.95, anchors: { offset: -80 } });
-      window.__lenis = lenis; // test hook: deterministic scroll positions
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((t) => lenis.raf(t * 1000));
-      gsap.ticker.lagSmoothing(0);
-    } catch { /* native scroll */ }
-  }
-
+  // Light version: native scrolling everywhere, nothing is pinned, scrubs follow the scrollbar 1:1.
   document.documentElement.classList.add('fx-on');
   const header = $('[data-header]');
 
   /* ---------------------------------------------------------- 1. HERO */
   const hero = $('[data-hero]');
   const stage = $('.hero__stage', hero);
-  const content = $('[data-hero-content]', hero);
   const beat = $('[data-hero-beat]', hero);
-  const beatLines = $$('span', beat).filter((s) => s.parentElement === beat);
   const poster = $('.hero__media img', hero);
   let heroGL = null;
   if (tier > 0) {
@@ -208,21 +195,16 @@ export async function init({ reduced }) {
     stage.insertBefore(n, $('.hero__shade', stage));
   }
 
-  gsap.set(beat, { opacity: 1 });
-  gsap.set(beatLines, { yPercent: 60, opacity: 0, filter: 'blur(8px)' });
+  if (beat) beat.remove();
+  // Golden hour → night while the hero scrolls away normally (no pin).
   const heroTl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
-      trigger: hero, start: 'top top', end: () => `+=${window.innerHeight * (mobile ? 1.1 : 1.35)}`,
-      pin: stage, scrub: 0.7, anticipatePin: 1,
-      onUpdate: (self) => heroGL && heroGL.setProgress(self.progress),
-      onToggle: (self) => header && header.classList.toggle('is-cinema', self.isActive)
+      trigger: hero, start: 'top top', end: 'bottom 35%', scrub: true,
+      onUpdate: (self) => heroGL && heroGL.setProgress(self.progress)
     }
   });
-  heroTl
-    .to(content, { yPercent: -18, opacity: 0, filter: 'blur(6px)', ease: 'power2.in', duration: 0.32 }, 0.02)
-    .to(beatLines, { yPercent: 0, opacity: 1, filter: 'blur(0px)', stagger: 0.09, duration: 0.22, ease: 'power3.out' }, 0.5)
-    .to({}, { duration: 0.2 });
+  heroTl.to({}, { duration: 1 }, 0);
   if (!heroGL) {
     heroTl.to(poster, { scale: 1.12, ease: 'none', duration: 1 }, 0)
       .to('.hero__nightimg', { opacity: 1, scale: 1.12, duration: 0.7 }, 0.15);
@@ -289,9 +271,8 @@ export async function init({ reduced }) {
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
-        trigger: crossing, start: 'top top', end: () => `+=${window.innerHeight * (mobile ? 1.4 : 1.7)}`,
-        pin: stageEl, scrub: 0.8, invalidateOnRefresh: true,
-        onUpdate: (self) => crossing.classList.toggle('is-flying', !mq('(min-width: 900px)') && self.progress > 0.12)
+        trigger: crossing, start: 'top 80%', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true,
+        onUpdate: (self) => crossing.classList.toggle('is-flying', !mq('(min-width: 900px)') && self.progress > 0.7)
       }
     });
     tl.fromTo($$('.crossing__copy > *', crossing), { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.04, duration: 0.14, ease: 'power3.out' }, 0)
@@ -307,33 +288,6 @@ export async function init({ reduced }) {
   $$('[data-crossing], #why-cyprus, #fit, [data-film], #contact, .facts').forEach((sec) => {
     ScrollTrigger.create({ trigger: sec, start: 'top 64px', end: 'bottom 64px', onToggle: (self) => header.classList.toggle('is-dark', self.isActive) });
   });
-
-  /* -------------------------------------------------- 3. SPACES FILM */
-  const film = $('[data-film]');
-  if (film) {
-    document.documentElement.classList.add('fx-film');
-    const shots = $$('.film__shot', film);
-    // Safari never lazy-loads an image hidden behind a closed clip-path: load these eagerly.
-    shots.forEach((s) => { const im = $('img', s); if (im) im.loading = 'eager'; });
-    gsap.set(shots.slice(1), { clipPath: 'inset(0% 0% 0% 100%)' });
-    // explicit filter start: WebKit interpolates from "none" as if it were black
-    gsap.set(shots.map((s) => $('img', s)), { scale: 1.16, filter: 'brightness(1)' });
-    gsap.set(shots.slice(1).map((s) => $('figcaption', s)), { opacity: 0, y: 30 });
-    const tl = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { trigger: film, start: 'top top', end: () => `+=${window.innerHeight * (shots.length - 0.4)}`, pin: $('.film__stage', film), scrub: 0.8 }
-    });
-    tl.to($('img', shots[0]), { scale: 1, duration: 0.6 }, 0);
-    shots.slice(1).forEach((shot, i) => {
-      const at = 0.5 + i;
-      const prev = shots[i];
-      tl.to(shot, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7, ease: 'power2.inOut' }, at)
-        .to($('img', shot), { scale: 1, duration: 1.1 }, at)
-        .to($('img', prev), { scale: 1.06, filter: 'brightness(.55)', duration: 0.7, ease: 'power2.inOut' }, at)
-        .to($('figcaption', prev), { opacity: 0, y: -20, duration: 0.25 }, at)
-        .to($('figcaption', shot), { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, at + 0.45);
-    });
-  }
 
   /* --------------------------------------------- kinetic typography */
   $$('.section-title, .crossing__title, .cta__title, .finance__title').forEach((el) => {
@@ -351,20 +305,7 @@ export async function init({ reduced }) {
     gsap.fromTo($('.night__frame', night), { yPercent: -6, scale: 1.08 }, { yPercent: 4, scale: 1, ease: 'none', scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
 
-  /* ------------------------------------------- magnetic primary CTAs */
-  if (fine) {
-    $$('.btn--gold, .btn--navy').forEach((btn) => {
-      const xTo = gsap.quickTo(btn, 'x', { duration: 0.5, ease: 'power3.out' });
-      const yTo = gsap.quickTo(btn, 'y', { duration: 0.5, ease: 'power3.out' });
-      btn.addEventListener('pointermove', (e) => {
-        const r = btn.getBoundingClientRect();
-        xTo((e.clientX - (r.left + r.width / 2)) * 0.22); yTo((e.clientY - (r.top + r.height / 2)) * 0.32);
-      });
-      btn.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
-    });
-  }
-
-  // images that load later can change heights → recompute pins
+  // images that load later can change heights → recompute trigger positions
   window.addEventListener('load', () => ScrollTrigger.refresh());
   document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
   ScrollTrigger.refresh();
