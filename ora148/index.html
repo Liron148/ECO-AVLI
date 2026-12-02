@@ -143,11 +143,13 @@
         </button>
       </div>
     </div>
+    <div class="horizon" aria-hidden="true"><span class="horizon__line"></span><span class="horizon__sun"></span></div>
   </header>
 
   <main id="main">
     <!-- ============ 02 HERO ============ -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
+    <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+      <div class="hero__stage">
       <picture class="hero__media">
         <source media="(max-width: 767px)" type="image/avif" srcset="assets/img/hero-dusk-m-600.avif 600w, assets/img/hero-dusk-m-900.avif 900w" sizes="100vw">
         <source media="(max-width: 767px)" type="image/webp" srcset="assets/img/hero-dusk-m-600.webp 600w, assets/img/hero-dusk-m-900.webp 900w" sizes="100vw">
@@ -155,9 +157,10 @@
         <source type="image/webp" srcset="assets/img/hero-dusk-960.webp 960w, assets/img/hero-dusk-1600.webp 1600w, assets/img/hero-dusk-2400.webp 2400w" sizes="100vw">
         <img src="assets/img/hero-dusk-1600.jpg" alt="הדמיית חזית פרויקט ORA 148 בשעת שקיעה: שלושה בנייני בוטיק מוארים, דקלים ובריכה" width="1600" height="638" fetchpriority="high" decoding="async">
       </picture>
+      <canvas class="hero__gl" aria-hidden="true" data-hero-gl></canvas>
       <div class="hero__shade" aria-hidden="true"></div>
 
-      <div class="container hero__content">
+      <div class="container hero__content" data-hero-content>
         <p class="eyebrow eyebrow--light hero__eyebrow">
           <svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg>
           אורקליני, קפריסין<span class="hero__eyebrow-en">&nbsp;· Boutique Investment Group</span>
@@ -182,6 +185,9 @@
           <li><span class="status-dot status-dot--open" aria-hidden="true"></span>בניין B – בשלב פריסייל</li>
         </ul>
       </div>
+      <p class="hero__beat" data-hero-beat><span>כשהשמש שוקעת מעל אורקליני,</span> <span><em>ORA 148 נדלק.</em></span></p>
+      <div class="hero__cue" aria-hidden="true"><span></span></div>
+      </div>
     </section>
 
     <!-- ============ 03 KEY FACTS / TRUST ============ -->
@@ -205,6 +211,51 @@
             <dd><bdi>25×7.5</bdi></dd>
           </div>
         </dl>
+      </div>
+    </section>
+
+    <!-- ============ THE CROSSING ============ -->
+    <section class="crossing" id="crossing" aria-labelledby="crossing-title" data-crossing>
+      <div class="crossing__stage">
+        <div class="crossing__copy">
+          <p class="eyebrow eyebrow--light">המרחק</p>
+          <h2 class="crossing__title" id="crossing-title">שעה אחת.<br><em>ים אחד.</em></h2>
+          <p class="crossing__lead">כשעת טיסה מנתב״ג ללרנקה. ומשם, 15 דקות נסיעה עד ORA 148 באורקליני.</p>
+          <ul class="crossing__facts">
+            <li><strong>כשעת טיסה</strong><span>מתל אביב ללרנקה</span></li>
+            <li><strong>15 דק׳</strong><span>משדה התעופה וממרכז לרנקה</span></li>
+            <li><strong>2 נמלי תעופה</strong><span>לרנקה ופאפוס, טיסות יומיות</span></li>
+          </ul>
+        </div>
+        <div class="crossing__map" aria-hidden="true">
+          <svg class="map" viewBox="0 0 839.1 1128" preserveAspectRatio="xMidYMid slice" data-map>
+            <!-- viewBox is re-fitted to the screen by cinema.js -->
+            <defs>
+              <radialGradient id="map-sea" cx="45%" cy="40%" r="75%">
+                <stop offset="0" stop-color="#163a63"/><stop offset="1" stop-color="#0a1a33"/>
+              </radialGradient>
+              <linearGradient id="map-route" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#e3cc9f" stop-opacity=".35"/><stop offset="1" stop-color="#f3dfb8"/>
+              </linearGradient>
+            </defs>
+            <rect x="-400" y="-400" width="1700" height="1950" fill="url(#map-sea)"/>
+            <g class="map__waves" data-map-waves></g>
+            <g class="map__land" data-map-land></g>
+            <path class="map__route" d="M596.7 957.3 C 520 760, 370 560, 344.6 270" data-map-route/>
+            <g class="map__plane" data-map-plane><path d="M0-9 2 -2 9 1 9 3 2 1 1 6 3 8 3 9 0 8-3 9-3 8-1 6-2 1-9 3-9 1-2-2Z"/></g>
+            <g class="map__pts">
+              <g class="map__pt map__pt--from" transform="translate(596.7 957.3)"><circle r="7"/><circle class="map__pulse" r="7"/><text x="-16" y="5">תל אביב</text></g>
+              <g class="map__pt map__pt--to" transform="translate(344.6 270)"><circle r="7"/><text x="-16" y="5">לרנקה</text></g>
+              <g class="map__pt map__pt--alt" transform="translate(117 307.7)"><circle r="5"/><text x="-12" y="4">פאפוס</text></g>
+            </g>
+            <g class="map__zoom" data-map-zoom>
+              <circle class="map__ring" cx="350.6" cy="246" r="9"/>
+              <circle class="map__home" cx="350.6" cy="246" r="2.6"/>
+              <text class="map__zlabel" x="350.6" y="265">ORA 148 · אורקליני</text>
+              <text class="map__zsub" x="350.6" y="274">15 דק׳ משדה התעופה</text>
+            </g>
+          </svg>
+        </div>
       </div>
     </section>
 
@@ -287,40 +338,65 @@
           <li class="feature" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><h3>תקן אירופאי מחמיר</h3><p>הקפדה על איכות הבנייה והגימור.</p></li>
         </ul>
 
-        <!-- Gallery -->
-        <div class="gallery" aria-label="גלריית הדמיות">
-          <figure class="gallery__item gallery__item--wide" data-reveal>
+        <!-- Inside ORA: discovery scene -->
+        <div class="discover" data-discover>
+          <figure class="discover__scene">
             <picture>
-              <source type="image/avif" srcset="assets/img/pool-sunset-800.avif 800w, assets/img/pool-sunset-1400.avif 1400w, assets/img/pool-sunset-2000.avif 2000w" sizes="(min-width: 1024px) 66vw, 100vw">
-              <source type="image/webp" srcset="assets/img/pool-sunset-800.webp 800w, assets/img/pool-sunset-1400.webp 1400w, assets/img/pool-sunset-2000.webp 2000w" sizes="(min-width: 1024px) 66vw, 100vw">
-              <img src="assets/img/pool-sunset-1400.jpg" alt="מתחם הבריכה בשקיעה עם מיטות שיזוף, קבנות ובר" width="1400" height="718" loading="lazy" decoding="async">
+              <source type="image/avif" srcset="assets/img/pool-sunset-800.avif 800w, assets/img/pool-sunset-1400.avif 1400w, assets/img/pool-sunset-2000.avif 2000w" sizes="(min-width: 1440px) 1200px, 100vw">
+              <source type="image/webp" srcset="assets/img/pool-sunset-800.webp 800w, assets/img/pool-sunset-1400.webp 1400w, assets/img/pool-sunset-2000.webp 2000w" sizes="(min-width: 1440px) 1200px, 100vw">
+              <img class="discover__img" src="assets/img/pool-sunset-1400.jpg" alt="מתחם הבריכה בשקיעה: בריכה, קבנות ומיטות שיזוף, פינות ישיבה ובניין בוטיק נמוך" width="1400" height="718" loading="lazy" decoding="async" data-pool-img>
             </picture>
-            <figcaption>בריכה ואווירת ריזורט</figcaption>
+            <canvas class="discover__gl" aria-hidden="true" data-pool-gl></canvas>
+            <ul class="hotspots" aria-label="נקודות עניין בהדמיה">
+              <li class="hotspot" style="--x:24%;--y:61%">
+                <button type="button" class="hotspot__btn" aria-expanded="false" aria-controls="hs-pool"><span class="visually-hidden">מתחם השחייה</span></button>
+                <div class="hotspot__card" id="hs-pool" role="group" aria-label="מתחם השחייה" hidden><strong>מתחם השחייה</strong><span>בריכה באורך <bdi>25×7.5</bdi> מ׳ ושני ג׳קוזי</span></div>
+              </li>
+              <li class="hotspot" style="--x:20%;--y:44%">
+                <button type="button" class="hotspot__btn" aria-expanded="false" aria-controls="hs-cabana"><span class="visually-hidden">קבנות ומיטות שיזוף</span></button>
+                <div class="hotspot__card" id="hs-cabana" role="group" aria-label="קבנות ומיטות שיזוף" hidden><strong>קבנות ומיטות שיזוף</strong><span>אווירת ריזורט אירופאי, רק לדיירים</span></div>
+              </li>
+              <li class="hotspot" style="--x:47%;--y:24%">
+                <button type="button" class="hotspot__btn" aria-expanded="false" aria-controls="hs-build"><span class="visually-hidden">בניין בוטיק נמוך</span></button>
+                <div class="hotspot__card" id="hs-build" role="group" aria-label="בניין בוטיק נמוך" hidden><strong>בניינים נמוכים</strong><span>3 קומות בלבד, מעט שכנים ופרטיות</span></div>
+              </li>
+              <li class="hotspot" style="--x:60%;--y:58%">
+                <button type="button" class="hotspot__btn" aria-expanded="false" aria-controls="hs-seat"><span class="visually-hidden">פינות ישיבה</span></button>
+                <div class="hotspot__card" id="hs-seat" role="group" aria-label="פינות ישיבה מול הבריכה" hidden><strong>מול המים</strong><span>פינות ישיבה פתוחות על שפת הבריכה</span></div>
+              </li>
+            </ul>
+            <figcaption class="discover__hint"><span aria-hidden="true">●</span> לחצו על הנקודות כדי לגלות את המתחם</figcaption>
           </figure>
-          <figure class="gallery__item" data-reveal>
-            <picture>
-              <source type="image/avif" srcset="assets/img/lobby-bar-800.avif 800w, assets/img/lobby-bar-1400.avif 1400w" sizes="(min-width: 1024px) 33vw, 100vw">
-              <source type="image/webp" srcset="assets/img/lobby-bar-800.webp 800w, assets/img/lobby-bar-1400.webp 1400w" sizes="(min-width: 1024px) 33vw, 100vw">
-              <img src="assets/img/lobby-bar-800.jpg" alt="לובי ובר בעיצוב יוקרתי עם תאורה חמה ושיש" width="800" height="318" loading="lazy" decoding="async">
-            </picture>
-            <figcaption>לובי ובר</figcaption>
-          </figure>
-          <figure class="gallery__item" data-reveal>
-            <picture>
-              <source type="image/avif" srcset="assets/img/interior-kitchen-800.avif 800w, assets/img/interior-kitchen-1400.avif 1400w" sizes="(min-width: 1024px) 33vw, 100vw">
-              <source type="image/webp" srcset="assets/img/interior-kitchen-800.webp 800w, assets/img/interior-kitchen-1400.webp 1400w" sizes="(min-width: 1024px) 33vw, 100vw">
-              <img src="assets/img/interior-kitchen-800.jpg" alt="מטבח בדירה: חזיתות עץ, משטח שיש ותאורה עקיפה" width="800" height="319" loading="lazy" decoding="async">
-            </picture>
-            <figcaption>דירות מעוצבות</figcaption>
-          </figure>
-          <figure class="gallery__item gallery__item--wide" data-reveal>
-            <picture>
-              <source type="image/avif" srcset="assets/img/rooftop-cabanas-800.avif 800w, assets/img/rooftop-cabanas-1400.avif 1400w" sizes="(min-width: 1024px) 66vw, 100vw">
-              <source type="image/webp" srcset="assets/img/rooftop-cabanas-800.webp 800w, assets/img/rooftop-cabanas-1400.webp 1400w" sizes="(min-width: 1024px) 66vw, 100vw">
-              <img src="assets/img/rooftop-cabanas-800.jpg" alt="קבנות לבנות ומיטות שיזוף מול גבעות ונוף לים" width="800" height="319" loading="lazy" decoding="async">
-            </picture>
-            <figcaption>מתחם שחייה ונוף פתוח</figcaption>
-          </figure>
+        </div>
+
+        <!-- Inside ORA: spaces film -->
+        <div class="film" data-film aria-label="מסע בין חללי הפרויקט">
+          <div class="film__stage">
+            <figure class="film__shot">
+              <picture>
+                <source type="image/avif" srcset="assets/img/lobby-bar-800.avif 800w, assets/img/lobby-bar-1400.avif 1400w" sizes="100vw">
+                <source type="image/webp" srcset="assets/img/lobby-bar-800.webp 800w, assets/img/lobby-bar-1400.webp 1400w" sizes="100vw">
+                <img src="assets/img/lobby-bar-1400.jpg" alt="לובי ובר בעיצוב יוקרתי עם תאורה חמה ושיש" width="1400" height="557" loading="lazy" decoding="async">
+              </picture>
+              <figcaption><span class="film__num">01</span><strong>לובי ובר</strong><span>מקום מפגש בעיצוב של מלון בוטיק</span></figcaption>
+            </figure>
+            <figure class="film__shot">
+              <picture>
+                <source type="image/avif" srcset="assets/img/interior-kitchen-800.avif 800w, assets/img/interior-kitchen-1400.avif 1400w" sizes="100vw">
+                <source type="image/webp" srcset="assets/img/interior-kitchen-800.webp 800w, assets/img/interior-kitchen-1400.webp 1400w" sizes="100vw">
+                <img src="assets/img/interior-kitchen-1400.jpg" alt="מטבח בדירה: חזיתות עץ, משטח שיש ותאורה עקיפה" width="1400" height="558" loading="lazy" decoding="async">
+              </picture>
+              <figcaption><span class="film__num">02</span><strong>דירות מעוצבות</strong><span>עץ, אבן ותאורה עקיפה</span></figcaption>
+            </figure>
+            <figure class="film__shot">
+              <picture>
+                <source type="image/avif" srcset="assets/img/rooftop-cabanas-800.avif 800w, assets/img/rooftop-cabanas-1400.avif 1400w" sizes="100vw">
+                <source type="image/webp" srcset="assets/img/rooftop-cabanas-800.webp 800w, assets/img/rooftop-cabanas-1400.webp 1400w" sizes="100vw">
+                <img src="assets/img/rooftop-cabanas-1400.jpg" alt="קבנות לבנות ומיטות שיזוף מול גבעות ונוף לים" width="1400" height="557" loading="lazy" decoding="async">
+              </picture>
+              <figcaption><span class="film__num">03</span><strong>מתחם שחייה ונוף פתוח</strong><span>קבנות, דקלים ואופק</span></figcaption>
+            </figure>
+          </div>
         </div>
         <p class="fine-print">כל ההדמיות להמחשה בלבד ואינן מהוות חלק מהמפרט המחייב.</p>
       </div>
@@ -454,6 +530,19 @@
           <h2 class="section-title" id="units-title">בחרו את הדירה שמתאימה לכם</h2>
           <p class="section-lead">כל הדירות כוללות מרפסת של 10 מ״ר. המחיר משתנה לפי כיוון וקומה – את המחירון המלא נשלח לכם אחרי שיחה קצרה.</p>
         </header>
+
+        <div class="sizes" aria-label="השוואת שטחים">
+          <div class="sizes__stage" aria-hidden="true">
+            <span class="sizes__sq" data-size="2br" style="--a:85"></span>
+            <span class="sizes__sq" data-size="1br" style="--a:60"></span>
+            <span class="sizes__sq" data-size="studio" style="--a:50"></span>
+          </div>
+          <ul class="sizes__legend">
+            <li data-size="studio"><strong>Studio</strong><bdi>40</bdi> מ״ר + <bdi>10</bdi> מ״ר מרפסת</li>
+            <li data-size="1br"><strong>One Bedroom</strong><bdi>50</bdi> מ״ר + <bdi>10</bdi> מ״ר מרפסת</li>
+            <li data-size="2br"><strong>Two Bedroom</strong><bdi>75</bdi> מ״ר + <bdi>10</bdi> מ״ר מרפסת</li>
+          </ul>
+        </div>
 
         <div class="units" data-tabs>
           <div class="units__tabs" role="tablist" aria-label="סוגי דירות">
@@ -724,11 +813,18 @@
 
     <!-- ============ FINAL CTA + FORM ============ -->
     <section class="cta" id="contact" aria-labelledby="contact-title">
-      <picture class="cta__bg" aria-hidden="true">
-        <source type="image/avif" srcset="assets/img/lobby-bar-800.avif 800w, assets/img/lobby-bar-1400.avif 1400w" sizes="100vw">
-        <source type="image/webp" srcset="assets/img/lobby-bar-800.webp 800w, assets/img/lobby-bar-1400.webp 1400w" sizes="100vw">
-        <img src="assets/img/lobby-bar-1400.jpg" alt="" width="1400" height="557" loading="lazy" decoding="async">
-      </picture>
+      <div class="night" aria-hidden="true" data-night>
+        <div class="night__frame">
+        <picture class="night__img">
+          <source media="(max-width: 767px)" type="image/avif" srcset="assets/img/hero-night-m-600.avif 600w, assets/img/hero-night-m-900.avif 900w" sizes="100vw">
+          <source media="(max-width: 767px)" type="image/webp" srcset="assets/img/hero-night-m-600.webp 600w, assets/img/hero-night-m-900.webp 900w" sizes="100vw">
+          <source type="image/avif" srcset="assets/img/hero-night-960.avif 960w, assets/img/hero-night-1600.avif 1600w, assets/img/hero-night-2400.avif 2400w" sizes="100vw">
+          <source type="image/webp" srcset="assets/img/hero-night-960.webp 960w, assets/img/hero-night-1600.webp 1600w, assets/img/hero-night-2400.webp 2400w" sizes="100vw">
+          <img src="assets/img/hero-night-1600.jpg" alt="" width="1600" height="638" loading="lazy" decoding="async">
+        </picture>
+        <span class="night__window"></span>
+        </div>
+      </div>
       <div class="container cta__inner">
         <div class="cta__text" data-reveal>
           <p class="eyebrow eyebrow--light">בניין B · פריסייל</p>
