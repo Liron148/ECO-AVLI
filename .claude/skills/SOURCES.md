@@ -13,5 +13,5 @@ Installed 2026-12-02 by copying skill folders from the upstream repositories.
 
 Notes:
 - Four Vercel skill folders were renamed to match their declared `name` (vercel-composition-patterns, vercel-react-best-practices, vercel-react-native-skills, vercel-react-view-transitions).
-- Not installed: plugin-only extras such as Impeccable's design-check hook and Superpowers' SessionStart hook (they change agent settings; add them deliberately if wanted).
+- Hooks: Impeccable's design-check hooks are enabled in .claude/settings.json (PostToolUse Edit|Write, Stop, SessionStart). Superpowers' SessionStart hook is intentionally NOT enabled: it injects "use skills before ANY response" into every session, which conflicts with the targeted skill routing in CLAUDE.md.
 - To update: re-clone the repositories and copy the skill folders again.
