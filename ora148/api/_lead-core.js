@@ -14,7 +14,7 @@
  */
 
 const MAX_BODY = 8 * 1024;
-const UNITS = new Set(['undecided', 'studio', 'one_bedroom', 'two_bedroom', 'penthouse']);
+const UNITS = new Set(['לא הוחלט', 'Studio', 'One Bedroom', 'Two Bedroom', 'Penthouse']);
 const ATTR = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'wbraid', 'gbraid', 'landing_page', 'referrer', 'page'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -62,7 +62,7 @@ async function processLead({ method, headers = {}, rawBody, body, ip = 'unknown'
   const name = clean(data.name, 80);
   const phone = normalizePhone(data.phone);
   const email = clean(data.email, 120);
-  const unit = UNITS.has(data.unit) ? data.unit : 'undecided';
+  const unit = UNITS.has(data.unit) ? data.unit : 'לא הוחלט';
   const errors = {};
   if (name.length < 2) errors.name = 'invalid';
   if (!phone) errors.phone = 'invalid';
