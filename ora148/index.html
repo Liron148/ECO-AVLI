@@ -115,8 +115,8 @@
   <header class="site-header" data-header>
     <div class="container site-header__inner">
       <a class="brand" href="#top" aria-label="ORA 148 – חזרה לראש העמוד">
-        <img class="brand__logo brand__logo--light" src="assets/img/logo-white.webp" alt="ORA 148" width="957" height="259">
-        <img class="brand__logo brand__logo--dark" src="assets/img/logo-navy.webp" alt="" aria-hidden="true" width="957" height="259">
+        <img class="brand__logo brand__logo--light" src="assets/img/logo-white-280.webp" alt="ORA 148" width="280" height="76" fetchpriority="high">
+        <img class="brand__logo brand__logo--dark" src="assets/img/logo-navy-280.webp" alt="" aria-hidden="true" width="280" height="76">
       </a>
 
       <nav class="nav" aria-label="ניווט ראשי">
@@ -480,7 +480,7 @@
                 <div><dt>טווח מחירים</dt><dd class="unit__price"><bdi>€163,350 – €178,200</bdi></dd></div>
               </dl>
               <p class="unit__note">המחיר משתנה בהתאם לכיוון ולקומה.</p>
-              <a class="btn btn--navy" href="#contact" data-unit="studio" data-track="cta_click" data-cta="unit_studio">קבלו את המחירון המלא<svg class="icon icon--sm btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--navy" href="#contact" data-unit="Studio" data-track="cta_click" data-cta="unit_studio">קבלו את המחירון המלא<svg class="icon icon--sm btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
 
@@ -501,7 +501,7 @@
                 <div><dt>טווח מחירים</dt><dd class="unit__price"><bdi>€205,700 – €215,000</bdi></dd></div>
               </dl>
               <p class="unit__note">המחיר משתנה בהתאם לכיוון ולקומה.</p>
-              <a class="btn btn--navy" href="#contact" data-unit="one_bedroom" data-track="cta_click" data-cta="unit_1br">קבלו את המחירון המלא<svg class="icon icon--sm btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--navy" href="#contact" data-unit="One Bedroom" data-track="cta_click" data-cta="unit_1br">קבלו את המחירון המלא<svg class="icon icon--sm btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
 
@@ -519,7 +519,7 @@
                 <div><dt>טווח מחירים</dt><dd class="unit__price"><bdi>€264,000 – €290,000</bdi></dd></div>
               </dl>
               <p class="unit__note">המחיר משתנה בהתאם לכיוון ולקומה.</p>
-              <a class="btn btn--navy" href="#contact" data-unit="two_bedroom" data-track="cta_click" data-cta="unit_2br">קבלו את המחירון המלא<svg class="icon icon--sm btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--navy" href="#contact" data-unit="Two Bedroom" data-track="cta_click" data-cta="unit_2br">קבלו את המחירון המלא<svg class="icon icon--sm btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
 
@@ -539,7 +539,7 @@
                 <div><dt>מחיר</dt><dd class="unit__price">החל מ-<bdi>€4,000</bdi> למ״ר</dd></div>
               </dl>
               <p class="unit__note">פרטי שטחים ותוכניות יימסרו בשיחה אישית.</p>
-              <a class="btn btn--navy" href="#contact" data-unit="penthouse" data-track="cta_click" data-cta="unit_ph">לפרטים על הפנטהאוזים<svg class="icon icon--sm btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--navy" href="#contact" data-unit="Penthouse" data-track="cta_click" data-cta="unit_ph">לפרטים על הפנטהאוזים<svg class="icon icon--sm btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </div>
@@ -577,6 +577,11 @@
             <li><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg><div><strong>בנק הפועלים</strong><span>מימון מותאם אישית וייעוץ פיננסי</span></div></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg><div><strong>בנק לאומי</strong><span>ליווי משכנתא לעסקה בחו״ל, מסלולים גמישים</span></div></li>
           </ul>
+        </div>
+
+        <div class="decision-cta" data-reveal>
+          <p class="decision-cta__text">רוצים לראות כמה זה יוצא בפועל לדירה שמעניינת אתכם? נשלח מחירון לפי קומה וכיוון, יחד עם מסלול התשלומים.</p>
+          <a class="btn btn--gold" href="#contact" data-track="cta_click" data-cta="payments">קבלו מחירון ומסלול תשלומים<svg class="icon icon--sm btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -734,7 +739,18 @@
 
         <div class="form-card" data-reveal>
           <h3 class="form-card__title">קבלו מחירון ותוכניות</h3>
-          <p class="form-card__sub">נחזור אליכם לשיחה קצרה ונשלח את כל החומרים.</p>
+          <ul class="form-card__gets" aria-label="מה תקבלו">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>מחירון מלא לפי קומה וכיוון</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>תוכניות הדירות</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>מסלול התשלומים ואפשרויות המימון</li>
+          </ul>
+          <div class="form-card__team">
+            <span class="form-card__faces" aria-hidden="true">
+              <img src="assets/img/team-ariel-pinto-320.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+              <img src="assets/img/team-itamar-cohen-320.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+            </span>
+            <p>מי שחוזר אליכם: <strong>אריאל פינטו</strong> או <strong>איתמר כהן</strong> מהצוות.</p>
+          </div>
           <form class="form" id="lead-form" name="lead" method="POST" data-netlify="true" netlify-honeypot="website" novalidate data-lead-form>
             <input type="hidden" name="form-name" value="lead">
             <!-- Attribution fields (filled by JS) so Netlify Forms stores them -->
@@ -760,11 +776,11 @@
               <label for="f-unit">איזו דירה מעניינת אתכם?</label>
               <div class="select">
                 <select id="f-unit" name="unit">
-                  <option value="undecided">עדיין לא החלטתי</option>
-                  <option value="studio">Studio · החל מ-€163,350</option>
-                  <option value="one_bedroom">One Bedroom · החל מ-€205,700</option>
-                  <option value="two_bedroom">Two Bedroom · החל מ-€264,000</option>
-                  <option value="penthouse">Penthouse</option>
+                  <option value="לא הוחלט">עדיין לא החלטתי</option>
+                  <option value="Studio">Studio · החל מ-€163,350</option>
+                  <option value="One Bedroom">One Bedroom · החל מ-€205,700</option>
+                  <option value="Two Bedroom">Two Bedroom · החל מ-€264,000</option>
+                  <option value="Penthouse">Penthouse</option>
                 </select>
               </div>
             </div>
@@ -814,7 +830,7 @@
     <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
-          <img src="assets/img/logo-white.webp" alt="ORA 148" width="957" height="259" loading="lazy" class="footer__logo">
+          <img src="assets/img/logo-white-280.webp" alt="ORA 148" width="280" height="76" loading="lazy" class="footer__logo">
           <p class="footer__tagline">Boutique Investment Group</p>
           <p>פרויקט בוטיק באורקליני, מחוז לרנקה, קפריסין.</p>
         </div>
