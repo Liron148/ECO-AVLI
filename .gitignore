@@ -1,0 +1,5 @@
+# Claude Code personal overrides
+.claude/settings.local.json
+# Impeccable per-machine state
+.impeccable/config.local.json
+.impeccable/hook.cache.json

@@ -1,0 +1,118 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f \"${CLAUDE_PROJECT_DIR}/.claude/skills/impeccable/scripts/impeccable\" ] || \"${CLAUDE_PROJECT_DIR}/.claude/skills/impeccable/scripts/impeccable\" hook",
+            "timeout": 5,
+            "statusMessage": "Preparing build session"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f \"${CLAUDE_PROJECT_DIR}/.claude/skills/impeccable/scripts/impeccable\" ] || \"${CLAUDE_PROJECT_DIR}/.claude/skills/impeccable/scripts/impeccable\" hook",
+            "timeout": 5,
+            "statusMessage": "Checking UI changes"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f \"${CLAUDE_PROJECT_DIR}/.claude/skills/impeccable/scripts/impeccable\" ] || \"${CLAUDE_PROJECT_DIR}/.claude/skills/impeccable/scripts/impeccable\" hook",
+            "timeout": 30,
+            "statusMessage": "Design deep pass"
+          }
+        ]
+      }
+    ]
+  },
+  "skillOverrides": {
+    "ab-testing": "name-only",
+    "ad-creative": "name-only",
+    "ads": "name-only",
+    "analytics": "name-only",
+    "aso": "name-only",
+    "attribution": "name-only",
+    "banner-design": "name-only",
+    "brainstorming": "name-only",
+    "brand": "name-only",
+    "churn-prevention": "name-only",
+    "co-marketing": "name-only",
+    "cold-email": "name-only",
+    "community-marketing": "name-only",
+    "competitor-profiling": "name-only",
+    "competitors": "name-only",
+    "content-strategy": "name-only",
+    "conversion-tracking": "name-only",
+    "customer-research": "name-only",
+    "deploy-to-vercel": "name-only",
+    "design": "name-only",
+    "design-system": "name-only",
+    "diagnosing-superpowers": "user-invocable-only",
+    "directory-submissions": "name-only",
+    "dispatching-parallel-agents": "name-only",
+    "emails": "name-only",
+    "events": "name-only",
+    "executing-plans": "name-only",
+    "finishing-a-development-branch": "name-only",
+    "free-tools": "name-only",
+    "frontend-design": "name-only",
+    "image": "name-only",
+    "influencer-marketing": "name-only",
+    "launch": "name-only",
+    "lead-magnets": "name-only",
+    "link-building": "name-only",
+    "marketing-council": "name-only",
+    "marketing-ideas": "name-only",
+    "marketing-loops": "name-only",
+    "marketing-plan": "name-only",
+    "marketing-psychology": "name-only",
+    "offers": "name-only",
+    "onboarding": "name-only",
+    "paywalls": "name-only",
+    "popups": "name-only",
+    "pricing": "name-only",
+    "product-marketing": "name-only",
+    "programmatic-seo": "name-only",
+    "prospecting": "name-only",
+    "public-relations": "name-only",
+    "receiving-code-review": "name-only",
+    "referrals": "name-only",
+    "requesting-code-review": "name-only",
+    "reverse-engineer-marketing": "name-only",
+    "revops": "name-only",
+    "sales-enablement": "name-only",
+    "signup": "name-only",
+    "slides": "name-only",
+    "sms": "name-only",
+    "social": "name-only",
+    "subagent-driven-development": "name-only",
+    "test-driven-development": "name-only",
+    "ui-styling": "name-only",
+    "using-git-worktrees": "name-only",
+    "using-superpowers": "user-invocable-only",
+    "vercel-cli-with-tokens": "name-only",
+    "vercel-composition-patterns": "name-only",
+    "vercel-optimize": "name-only",
+    "vercel-react-best-practices": "name-only",
+    "vercel-react-native-skills": "name-only",
+    "vercel-react-view-transitions": "name-only",
+    "video": "name-only",
+    "web-artifacts-builder": "name-only",
+    "writing-guidelines": "name-only",
+    "writing-plans": "name-only",
+    "writing-skills": "name-only"
+  }
+}
