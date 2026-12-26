@@ -61,7 +61,7 @@ struct WidgetStyleView: View {
                         image: state.note.flatMap { store.image(for: $0.id) }, date: .now,
                         heart: AnyView(Image(systemName: "heart").foregroundStyle(Theme.heart).frame(width: 34, height: 34)
                             .background(.white.opacity(0.7), in: .circle)))
-            .padding(16)
+            .padding(NoteFace.margin)
             .frame(width: frame.width, height: frame.height)
             .background { PaperFill(paper: NoteFace.paper(state, preferences)) }
             .clipShape(.rect(cornerRadius: 24, style: .continuous))

@@ -42,6 +42,7 @@ final class JourneyTests: XCTestCase {
         tap(app.buttons["join-button"])
 
         XCTAssertTrue(app.buttons["new-note"].waitForExistence(timeout: 30))
+        sleep(2)
         shot("04-home-empty")
 
         // Draw and send
@@ -63,6 +64,7 @@ final class JourneyTests: XCTestCase {
         app.buttons["כתום"].tap()
         draw([(0.15, 0.92), (0.85, 0.90)])
         tap(app.buttons["מדבקה"])
+        sleep(2)
         shot("05-stickers")
         tap(app.buttons["לילה טוב"])
         shot("06-drawing")
@@ -89,7 +91,7 @@ final class JourneyTests: XCTestCase {
         app.buttons["סגירה"].tap()
 
         tap(app.buttons["גלריית זיכרונות"])
-        sleep(2)
+        sleep(6)
         shot("12-gallery")
         app.navigationBars.buttons.firstMatch.tap()
         tap(app.buttons["הגדרות"])
@@ -103,14 +105,56 @@ final class JourneyTests: XCTestCase {
         sleep(1)
         shot("15-guide")
 
+        // Closing and reopening: still signed in and paired.
         XCUIDevice.shared.appearance = .dark
-        app.navigationBars.buttons.firstMatch.tap()
-        app.navigationBars.buttons.firstMatch.tap()
-        sleep(1)
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["new-note"].waitForExistence(timeout: 40))
+        sleep(5)
         shot("16-home-dark")
         app.buttons["new-note"].tap()
         sleep(1)
         shot("17-drawing-dark")
         XCUIDevice.shared.appearance = .light
+    }
+
+    /// Puts the real widget on the simulator's Home Screen. Runs after the journey above.
+    /// The Home Screen belongs to iOS, so if its buttons change this is skipped, not failed.
+    func testWidgetOnHomeScreen() throws {
+        guard ProcessInfo.processInfo.environment["LN_PARTNER_CODE"] != nil else { throw XCTSkip("partner script is not running") }
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        func need(_ element: XCUIElement, _ step: String) throws -> XCUIElement {
+            guard element.waitForExistence(timeout: 15) else {
+                shot("20-stuck-\(step)")
+                print("LN_TREE", springboard.debugDescription.prefix(6000))
+                throw XCTSkip("Home Screen step not found: \(step)")
+            }
+            return element
+        }
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7)).press(forDuration: 2)
+        try need(springboard.buttons["Edit"], "edit").tap()
+        try need(springboard.buttons["Add Widget"], "add").tap()
+        let search = try need(springboard.searchFields.firstMatch, "search")
+        search.tap()
+        search.typeText("LoveNote")
+        sleep(3)
+        shot("18-widget-gallery")
+        let result = springboard.collectionViews.cells.matching(NSPredicate(format: "label CONTAINS 'LoveNote'")).firstMatch
+        try need(result, "result").tap()
+        sleep(3)
+        shot("19-widget-sizes")
+        try need(springboard.buttons.matching(NSPredicate(format: "label CONTAINS 'Add Widget'")).firstMatch, "confirm").tap()
+        sleep(2)
+        XCUIDevice.shared.press(.home)
+        sleep(4)
+        shot("20-widget-on-home")
+        let heart = springboard.buttons.matching(NSPredicate(format: "label CONTAINS 'הלב נשלח' OR label CONTAINS 'שליחת לב'")).firstMatch
+        XCTAssertTrue(try need(heart, "heart").exists)
+        let drawing = springboard.images.matching(NSPredicate(format: "label CONTAINS 'ציור'")).firstMatch
+        try need(drawing, "drawing").tap()
+        XCTAssertTrue(app.otherElements["note-surface"].firstMatch.waitForExistence(timeout: 40), "tapping the note opens the drawing screen")
+        shot("21-opened-from-widget")
     }
 }

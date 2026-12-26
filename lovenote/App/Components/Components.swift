@@ -121,7 +121,7 @@ struct QuietButtonStyle: ButtonStyle {
         configuration.label
             .font(.headline)
             .foregroundStyle(Theme.text)
-            .frame(maxWidth: .infinity, minHeight: 52)
+            .frame(maxWidth: .infinity, minHeight: 56)
             .background(Theme.quietFill, in: .rect(cornerRadius: 18, style: .continuous))
             .opacity(isEnabled ? 1 : 0.45)
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
@@ -159,15 +159,28 @@ struct ReactionBar: View {
 /// A few hearts drifting up. Played once when a note is sent.
 struct HeartsRising: View {
     @State private var start = Date.now
-    private let hearts = (0..<14).map { _ in
-        (x: Double.random(in: 0.12...0.88), delay: Double.random(in: 0...0.45), size: Double.random(in: 14...34),
-         sway: Double.random(in: -26...26), tint: Bool.random())
-    }
+    @State private var hearts = HeartsFrame.make()
 
     var body: some View {
-        TimelineView(.animation) { timeline in
+        TimelineView(.animation) { HeartsFrame(hearts: hearts, time: $0.date.timeIntervalSince(start)) }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
+}
+
+/// One moment of the animation.
+struct HeartsFrame: View {
+    typealias Heart = (x: Double, delay: Double, size: Double, sway: Double, tint: Bool)
+    var hearts: [Heart]
+    var time: Double
+
+    static func make() -> [Heart] { (0..<14).map { _ in
+        (x: Double.random(in: 0.12...0.88), delay: Double.random(in: 0...0.45), size: Double.random(in: 14...34),
+         sway: Double.random(in: -26...26), tint: Bool.random())
+    } }
+
+    var body: some View {
             Canvas { context, size in
-                let time = timeline.date.timeIntervalSince(start)
                 for heart in hearts {
                     let t = (time - heart.delay) / 1.25
                     guard t > 0, t < 1 else { continue }
@@ -179,9 +192,6 @@ struct HeartsRising: View {
                         .foregroundStyle(heart.tint ? Theme.heart : Color(UIColor(hex: 0xFF9DB0))), in: rect)
                 }
             }
-        }
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
     }
 }
 

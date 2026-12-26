@@ -98,6 +98,19 @@ final class DrawingTests: XCTestCase {
         XCTAssertEqual(restored.paper, .lavender)
     }
 
+    @MainActor func testHeartsAreVisibleMidway() throws {
+        let view = HeartsFrame(hearts: HeartsFrame.make(), time: 0.75).frame(width: 390, height: 844).background(Theme.cream)
+        let attachment = XCTAttachment(image: try XCTUnwrap(ImageRenderer(content: view).uiImage))
+        attachment.name = "hearts"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    func testHebrewPrefixBeforeNames() {
+        XCTAssertEqual("נועה".prefixed("ל"), "לנועה")
+        XCTAssertEqual("Noa".prefixed("ל"), "ל-\u{2068}Noa\u{2069}")
+    }
+
     func testLinksAndCodes() {
         XCTAssertEqual(InviteCode.normalize("abcd-efgh"), "ABCDEFGH")
         XCTAssertNil(InviteCode.normalize("ABC"))

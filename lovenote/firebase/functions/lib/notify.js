@@ -8,6 +8,9 @@ const NOTE_TEXTS = [
   ['מישהו חושב עליך ❤️', 'ויש לזה הוכחה מצוירת'],
 ];
 
+// "מנועה" but "מ-Noa"
+const from = (name) => (/^[א-ת]/.test(name) ? `מ${name}` : `מ-${name}`);
+
 exports.partnerOf = async (cid, uid) => {
   const members = (await getDatabase().ref(`couples/${cid}/members`).get()).val() || {};
   return Object.keys(members).find((m) => m !== uid) || null;
@@ -39,7 +42,10 @@ async function pushToUser(uid, alert) {
 exports.pushToUser = pushToUser;
 
 exports.notifyNote = async (cid, noteId, note) => {
-  const to = await exports.partnerOf(cid, note.authorId);
+  const to = await // "מנועה" but "מ-Noa"
+const from = (name) => (/^[א-ת]/.test(name) ? `מ${name}` : `מ-${name}`);
+
+exports.partnerOf(cid, note.authorId);
   if (!to) return;
   const [title, body] = note.sealed
     ? ['מחכה לך הפתעה סגורה 🎁', 'היא תיפתח לבד כשיגיע הזמן']
@@ -52,7 +58,7 @@ exports.notifyReaction = async (cid, noteId, reactorUid, emoji) => {
   if (!author || author === reactorUid) return;
   const name = await exports.nameOf(reactorUid);
   await pushToUser(author, {
-    title: name ? `${emoji} מ${name}` : `${emoji}`,
+    title: name ? `${emoji} ${from(name)}` : `${emoji}`,
     body: 'התקבלה תגובה לפתק שלך',
     collapseId: `r-${noteId}`.slice(0, 64),
     data: { type: 'reaction', noteId },

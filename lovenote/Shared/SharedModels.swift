@@ -28,6 +28,15 @@ enum Reaction: String, Codable, CaseIterable, Identifiable, Sendable {
     }
 }
 
+extension String {
+    /// "לנועה", but "ל-Noa": a Hebrew prefix letter needs a hyphen before a Latin name, and the
+    /// name is isolated so the sentence keeps its right-to-left order.
+    func prefixed(_ letter: String) -> String {
+        let isHebrew = unicodeScalars.first.map { (0x05D0...0x05EA).contains($0.value) } ?? true
+        return isHebrew ? letter + self : "\(letter)-\u{2068}\(self)\u{2069}"
+    }
+}
+
 /// The newest note received from the partner, as the widget sees it.
 struct WidgetNote: Codable, Equatable, Sendable {
     var id: String

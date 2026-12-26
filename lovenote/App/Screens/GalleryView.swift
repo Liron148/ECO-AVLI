@@ -59,7 +59,7 @@ struct GalleryView: View {
                     Image(systemName: { if case .surprise = note.delivery { "envelope" } else { "clock" } }())
                     Text("\({ if case .surprise = note.delivery { "הפתעה תיפתח" } else { "פתק יישלח" } }()) \(NoteDate.short(note.delivery.date ?? .now))")
                     Spacer()
-                    Button("ביטול", role: .destructive) { space.cancel(note) }.frame(minHeight: 44)
+                    Button("ביטול", role: .destructive) { space.cancel(note) }.foregroundStyle(.red).frame(minHeight: 44)
                 }
                 .font(.subheadline)
             }

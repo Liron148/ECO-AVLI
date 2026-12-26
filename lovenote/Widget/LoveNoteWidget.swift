@@ -65,6 +65,7 @@ struct LoveNoteWidgetView: View {
         NoteFace(size: family == .systemSmall ? .small : family == .systemMedium ? .medium : .large,
                  state: entry.state, preferences: entry.preferences, image: entry.image, date: entry.date,
                  heart: heart)
+            .padding(NoteFace.margin)
             .containerBackground(for: .widget) { PaperFill(paper: NoteFace.paper(entry.state, entry.preferences)) }
             .widgetURL(DeepLink.drawURL)
     }
@@ -114,6 +115,7 @@ struct LoveNoteWidget: Widget {
         .configurationDisplayName("פתק אהבה")
         .description("הציור האחרון שקיבלת, ישר על מסך הבית.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+        .contentMarginsDisabled() // NoteFace.margin gives the drawing a little more room
 
         if #available(iOS 26.0, *) {
             return base.pushHandler(NotePushHandler.self)

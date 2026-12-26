@@ -6,6 +6,8 @@ import WidgetKit
 struct NoteFace: View {
     enum Size { case small, medium, large }
 
+    static let margin: CGFloat = 12
+
     var size: Size
     var state: WidgetState
     var preferences: WidgetPreferences
@@ -41,7 +43,7 @@ struct NoteFace: View {
 
     private func small(_ note: WidgetNote) -> some View {
         drawing(note)
-            .padding(.top, 8).padding(.bottom, 16)
+            .padding(.top, 4).padding(.bottom, 12)
             .overlay(alignment: .bottomTrailing) { heart }
             .overlay(alignment: .bottomLeading) { caption(note).padding(.bottom, 4) }
     }
@@ -78,7 +80,7 @@ struct NoteFace: View {
         } else if let image {
             Image(uiImage: image).resizable().fullColorInTintedMode().scaledToFit()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .accessibilityLabel("ציור מ\(state.authorName ?? "בן או בת הזוג")")
+                .accessibilityLabel("ציור \((state.authorName ?? "בן או בת הזוג").prefixed("מ"))")
         } else {
             Image(systemName: "envelope").font(.title).foregroundStyle(Theme.inkSoft)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -126,12 +128,12 @@ struct NoteFace: View {
             RoundedRectangle(cornerRadius: 1.5).fill(.white.opacity(0.55))
                 .overlay(RoundedRectangle(cornerRadius: 1.5).strokeBorder(Theme.ink.opacity(0.06)))
                 .frame(width: size == .small ? 46 : 64, height: size == .small ? 13 : 17)
-                .rotationEffect(.degrees(-2.5)).offset(y: size == .small ? -10 : -11)
+                .rotationEffect(.degrees(-2.5)).offset(y: size == .small ? -7 : -8)
         case .pin:
             Circle().fill(Theme.heart)
                 .overlay(alignment: .topLeading) { Circle().fill(.white.opacity(0.55)).frame(width: 4, height: 4).offset(x: 3, y: 3) }
                 .frame(width: 13, height: 13)
-                .shadow(color: Theme.ink.opacity(0.35), radius: 1.5, y: 2).offset(y: -6)
+                .shadow(color: Theme.ink.opacity(0.35), radius: 1.5, y: 2).offset(y: -4)
         case .none:
             EmptyView()
         }

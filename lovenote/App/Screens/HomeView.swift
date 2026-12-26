@@ -56,12 +56,12 @@ struct HomeView: View {
                 Avatar(profile: space.partner, size: 46).overlay(Circle().strokeBorder(Theme.background, lineWidth: 3))
             }
             VStack(alignment: .leading, spacing: 1) {
-                Text("\(model.profile?.name ?? "") ו\(space.partnerName)").font(.headline).lineLimit(1)
+                Text("\(model.profile?.name ?? "") \(space.partnerName.prefixed("ו"))").font(.headline).lineLimit(1)
                 if let days = space.daysTogether, days >= 0 {
                     Text(days == 0 ? "היום הראשון שלנו" : "\(days.formatted()) ימים מאז שהכרנו")
                         .font(.subheadline).foregroundStyle(Theme.textSoft).contentTransition(.numericText())
                 } else {
-                    Button("מתי הכרנו?") { path.append(.settings) }.font(.subheadline)
+                    Button("מתי הכרנו?") { path.append(.settings) }.font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accentText)
                 }
             }
             Spacer(minLength: 0)
@@ -101,10 +101,13 @@ struct HomeView: View {
                 Label(count == 1 ? "פתק אחד ממתין לשליחה" : "\(count) פתקים ממתינים לשליחה", systemImage: "arrow.up.circle")
                     .font(.footnote).foregroundStyle(Theme.textSoft)
             }
-            Button { drawing = .fresh } label: { Label("פתק חדש", systemImage: "scribble.variable") }
-                .buttonStyle(PrimaryButtonStyle()).accessibilityIdentifier("new-note")
-            Button { drawing = .live } label: { Label("לצייר ביחד", systemImage: "person.2") }
-                .buttonStyle(QuietButtonStyle()).accessibilityIdentifier("draw-together")
+            HStack(spacing: 10) {
+                Button { drawing = .fresh } label: { Label("פתק חדש", systemImage: "scribble.variable") }
+                    .buttonStyle(PrimaryButtonStyle()).accessibilityIdentifier("new-note")
+                Button { drawing = .live } label: { Label("ביחד", systemImage: "person.2") }
+                    .buttonStyle(QuietButtonStyle()).frame(width: 118)
+                    .accessibilityLabel("לצייר ביחד").accessibilityIdentifier("draw-together")
+            }
         }
         .padding(.horizontal, 24).padding(.top, 12).padding(.bottom, 8)
         .background(Theme.background)
@@ -133,7 +136,7 @@ struct HomeView: View {
                 Text(text).font(.footnote).foregroundStyle(Theme.textSoft)
             }
             Spacer(minLength: 0)
-            Button(button, action: action).font(.subheadline.weight(.semibold)).frame(minHeight: 44)
+            Button(button, action: action).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accentText).frame(minHeight: 44)
         }
         .padding(.horizontal, 18).padding(.vertical, 10)
         .background(Theme.surface, in: .rect(cornerRadius: 20, style: .continuous))

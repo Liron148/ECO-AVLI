@@ -94,7 +94,7 @@ enum InkRenderer {
         var random = SeededRandom(stroke.id, index)
         let radius = stroke.width * min(1, stroke.points[min(index, stroke.points.count - 1)].weight) / 2
         let steps = max(1, Int((segment.length / 1.6).rounded(.up)))
-        context.setAlpha(0.5)
+        context.setAlpha(0.8)
         for step in 0..<steps {
             let center = segment.point(at: (Double(step) + 0.5) / Double(steps))
             for _ in 0..<max(3, Int(radius)) {

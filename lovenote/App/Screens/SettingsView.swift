@@ -64,15 +64,15 @@ struct SettingsView: View {
                 LabeledContent("התראות") {
                     switch notifications {
                     case .authorized, .provisional, .ephemeral: Text("פעילות")
-                    case .notDetermined: Button("הפעלה", action: askForNotifications)
+                    case .notDetermined: Button("הפעלה", action: askForNotifications).foregroundStyle(Theme.accentText)
                     default: Link("הפעלה בהגדרות", destination: URL(string: UIApplication.openSettingsURLString)!)
                     }
                 }
             } footer: { Text("בגרסאות iOS שלפני 26, ההתראה היא גם מה שמעדכן את הווידג'ט מיד.") }
             Section {
                 Button("התנתקות") { confirm = .signOut }
-                Button("סיום החיבור ומחיקת הפתקים", role: .destructive) { confirm = .unpair }
-                Button("מחיקת החשבון", role: .destructive) { confirm = .delete }
+                Button("סיום החיבור ומחיקת הפתקים", role: .destructive) { confirm = .unpair }.foregroundStyle(.red)
+                Button("מחיקת החשבון", role: .destructive) { confirm = .delete }.foregroundStyle(.red)
             } footer: {
                 Text("רק שניכם יכולים לראות את הפתקים. אין פרסומות ואין מעקב.\nגופן כתב היד: Gveret Levin, רישיון OFL.")
             }

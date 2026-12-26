@@ -122,7 +122,7 @@ struct DrawingScreen: View {
                     .opacity(model.canSend ? 1 : 0.4)
             }
             .disabled(!model.canSend || flying)
-            .accessibilityLabel("שליחה ל\(space.partnerName)").accessibilityIdentifier("send")
+            .accessibilityLabel("שליחה \(space.partnerName.prefixed("ל"))").accessibilityIdentifier("send")
         }
         .padding(.horizontal, 12).padding(.top, 6)
         .environment(\.layoutDirection, .rightToLeft)
@@ -137,7 +137,7 @@ struct DrawingScreen: View {
         HStack(spacing: 8) {
             Avatar(profile: space.partner, size: 28)
             Text(!space.live.isConnected ? "מתחברים…" : space.live.partnerIsHere
-                 ? "ציור משותף עם \(space.partnerName)" : "שלחנו הזמנה. מחכים ל\(space.partnerName)")
+                 ? "ציור משותף עם \(space.partnerName)" : "שלחנו הזמנה. מחכים \(space.partnerName.prefixed("ל"))")
                 .font(.subheadline)
         }
         .foregroundStyle(space.live.partnerIsHere ? Theme.text : Theme.textSoft)

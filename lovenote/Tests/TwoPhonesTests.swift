@@ -184,7 +184,7 @@ final class TwoPhonesTests: XCTestCase {
                                     ("medium", .medium, CGSize(width: 364, height: 170)), ("large", .large, CGSize(width: 364, height: 382))] {
             let view = NoteFace(size: size, state: store.state, preferences: WidgetPreferences(), image: store.image(for: item.id), date: .now,
                                 heart: AnyView(Image(systemName: "heart.fill").foregroundStyle(Theme.heart).frame(width: 34, height: 34).background(.white.opacity(0.7), in: .circle)))
-                .padding(16).frame(width: frame.width, height: frame.height).background { PaperFill(paper: .yellow) }
+                .padding(NoteFace.margin).frame(width: frame.width, height: frame.height).background { PaperFill(paper: .yellow) }
                 .clipShape(.rect(cornerRadius: 24))
             let renderer = ImageRenderer(content: view)
             renderer.scale = 3
