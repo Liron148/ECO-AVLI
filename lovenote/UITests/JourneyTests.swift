@@ -13,7 +13,7 @@ final class JourneyTests: XCTestCase {
     }
 
     override func tearDown() {
-        if let run = testRun, !run.hasSucceeded { shot("99-failure-\(name.contains("Widget") ? "widget" : "journey")") }
+        if (testRun?.failureCount ?? 0) > 0 { shot("99-failure-\(name.contains("Widget") ? "widget" : "journey")") }
         super.tearDown()
     }
 
@@ -127,16 +127,9 @@ final class JourneyTests: XCTestCase {
         shot("15-guide")
 
         // Closing and reopening: still signed in and paired.
-        XCUIDevice.shared.appearance = .dark
         app.terminate()
         app.launch()
         XCTAssertTrue(app.buttons["new-note"].waitForExistence(timeout: 40))
-        sleep(5)
-        shot("16-home-dark")
-        app.buttons["new-note"].tap()
-        sleep(1)
-        shot("17-drawing-dark")
-        XCUIDevice.shared.appearance = .light
     }
 
     /// Puts the real widget on the simulator's Home Screen. Runs after the journey above.
@@ -177,5 +170,26 @@ final class JourneyTests: XCTestCase {
         try need(drawing, "drawing").tap()
         XCTAssertTrue(app.otherElements["note-surface"].firstMatch.waitForExistence(timeout: 40), "tapping the note opens the drawing screen")
         shot("21-opened-from-widget")
+    }
+
+    /// Run separately by ci-test.sh after it has switched the whole simulator to dark mode.
+    func testDarkMode() throws {
+        guard ProcessInfo.processInfo.environment["LN_DARK"] != nil else { throw XCTSkip("the simulator is not in dark mode") }
+        continueAfterFailure = false
+        app.launchEnvironment["LN_EMULATOR_HOST"] = "127.0.0.1"
+        app.launch()
+        XCTAssertTrue(app.buttons["new-note"].waitForExistence(timeout: 40))
+        sleep(5)
+        shot("30-home-dark")
+        tap(app.buttons["הגדרות"])
+        sleep(1)
+        shot("31-settings-dark")
+        app.navigationBars.buttons.firstMatch.tap()
+        tap(app.buttons["new-note"])
+        sleep(1)
+        shot("32-drawing-dark")
+        XCUIDevice.shared.press(.home)
+        sleep(3)
+        shot("33-widget-dark")
     }
 }

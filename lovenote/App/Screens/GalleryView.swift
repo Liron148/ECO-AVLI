@@ -38,7 +38,7 @@ struct GalleryView: View {
                                 .rotationEffect(.degrees(note.id.hashValue.isMultiple(of: 2) ? 0.9 : -0.9))
                             HStack(spacing: 4) {
                                 if space.isFavorite(note) { Image(systemName: "star.fill").foregroundStyle(Theme.accentText) }
-                                Text("\(space.isMine(note) ? "ממני" : space.partnerName), \(NoteDate.short(note.createdAt))").lineLimit(1)
+                                Text("\u{200F}\(space.isMine(note) ? "ממני" : space.partnerName), \(NoteDate.short(note.createdAt))").lineLimit(1)
                             }
                             .font(.caption).foregroundStyle(Theme.textSoft)
                         }
@@ -87,7 +87,7 @@ struct NoteDetailView: View {
                 VStack(spacing: 20) {
                     NoteCard(note: note, radius: 30)
                     HStack(spacing: 6) {
-                        Text("\(space.isMine(note) ? "ממני" : space.partnerName), \(NoteDate.short(note.createdAt))")
+                        Text("\u{200F}\(space.isMine(note) ? "ממני" : space.partnerName), \(NoteDate.short(note.createdAt))")
                         if let theirs = note.reactions[space.partnerId] { Text("\(space.partnerName) \(theirs.rawValue)") }
                     }
                     .font(.subheadline).foregroundStyle(Theme.textSoft)

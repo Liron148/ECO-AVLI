@@ -29,7 +29,7 @@ jobs:
   ios:
     strategy: # Apple silicon runners are often out of capacity, so the same tests go to several kinds
       fail-fast: false
-      matrix: { os: [macos-26, macos-15, macos-26-intel] }
+      matrix: { os: [macos-26, macos-15] }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 75
     defaults:
@@ -63,7 +63,9 @@ jobs:
         if: always()
         run: |
           mkdir -p out
-          [ -d result.xcresult ] && xcrun xcresulttool export attachments --path result.xcresult --output-path out || true
+          for r in result dark; do
+            [ -d $r.xcresult ] && xcrun xcresulttool export attachments --path $r.xcresult --output-path out/$r || true
+          done
           cp firebase/tests/received-from-app.png *.log out/ 2>/dev/null || true
       - name: Screenshots, small, in the log
         if: always()

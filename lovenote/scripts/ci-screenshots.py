@@ -3,12 +3,11 @@ import base64, json, pathlib, subprocess, sys
 
 out = pathlib.Path(sys.argv[1])
 pictures = {}
-manifest = out / "manifest.json"
-if manifest.exists():
+for manifest in out.glob("*/manifest.json"):
     for test in json.loads(manifest.read_text()):
         for a in test.get("attachments", []):
             name = a.get("suggestedHumanReadableName", a["exportedFileName"]).split("_")[0]
-            pictures[name] = out / a["exportedFileName"]
+            pictures[name] = manifest.parent / a["exportedFileName"]
 if (out / "received-from-app.png").exists():
     pictures["received-from-app"] = out / "received-from-app.png"
 for name, path in sorted(pictures.items()):

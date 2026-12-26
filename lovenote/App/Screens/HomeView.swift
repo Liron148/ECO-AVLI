@@ -56,7 +56,7 @@ struct HomeView: View {
                 Avatar(profile: space.partner, size: 46).overlay(Circle().strokeBorder(Theme.background, lineWidth: 3))
             }
             VStack(alignment: .leading, spacing: 1) {
-                Text("\(model.profile?.name ?? "") \(space.partnerName.prefixed("ו"))").font(.headline).lineLimit(1)
+                Text("\u{200F}\(model.profile?.name ?? "") \(space.partnerName.prefixed("ו"))").font(.headline).lineLimit(1)
                 if let days = space.daysTogether, days >= 0 {
                     Text(days == 0 ? "היום הראשון שלנו" : "\(days.formatted()) ימים מאז שהכרנו")
                         .font(.subheadline).foregroundStyle(Theme.textSoft).contentTransition(.numericText())
@@ -75,7 +75,7 @@ struct HomeView: View {
                     .buttonStyle(.plain).rotationEffect(.degrees(-1.2)).padding(.top, 8)
                     .id(note.id)
                     .transition(.scale(scale: 0.86).combined(with: .opacity))
-                Text("\(space.partnerName), \(NoteDate.short(note.createdAt))").font(.subheadline).foregroundStyle(Theme.textSoft)
+                Text("\u{200F}\(space.partnerName), \(NoteDate.short(note.createdAt))").font(.subheadline).foregroundStyle(Theme.textSoft)
                 if !note.sealed { ReactionBar(selected: note.reactions[space.uid]) { space.react($0, to: note) } }
             }
             .animation(.spring(duration: 0.55, bounce: 0.3), value: note.id)

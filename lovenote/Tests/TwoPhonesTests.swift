@@ -153,20 +153,29 @@ final class TwoPhonesTests: XCTestCase {
     /// The exact path the widget uses: device secret → HTTP feed → App Group files.
     func testWidgetFeedAndHeart() async throws {
         let (dani, noa) = try await makePair()
+        var last = Date.now
+        func step(_ name: String) {
+            print("LN_STEP \(name): \(Int(Date.now.timeIntervalSince(last) * 1000)) ms")
+            last = .now
+        }
         let store = SharedStore.shared
         store.clear()
         store.apiBaseURL = noa.backend.apiBaseURL
         let credential = try DeviceCredential.loadOrCreate()
         try await noa.backend.call("registerDevice", ["deviceId": credential.deviceId, "secretHash": credential.secretHash, "env": "sandbox"])
+        step("register device")
 
         let png = try drawing(500)
         let item = try dani.space.send(png: png, paper: .yellow, delivery: .now)
         try await waitFor("note") { noa.space.latestReceived?.id == item.id }
+        step("note visible")
         try await FeedClient().refresh()
+        step("feed with picture")
         XCTAssertEqual(store.state.note?.id, item.id)
         XCTAssertEqual(store.state.authorName, "דני")
         XCTAssertTrue(store.hasImage(for: item.id))
         try await FeedClient().react("❤️", to: item.id)
+        step("heart")
         XCTAssertNil(store.pendingReaction)
         try await waitFor("heart reaches the author") { dani.space.notes.first?.reactions[noa.backend.uid!] == .heart }
 

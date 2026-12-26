@@ -64,7 +64,8 @@ final class DrawingModel {
         var item = CanvasItem(id: UUID().uuidString, kind: kind, text: trimmed, color: color,
                               x: 500 + .random(in: -40...40), y: 460 + .random(in: -40...40), scale: 1,
                               rotation: kind == .sticker ? .random(in: -8...8) : 0, order: clock())
-        item.scale = min(1, 880 / max(1, InkRenderer.size(of: item).width))
+        let width = Double(InkRenderer.size(of: item).width)
+        item.scale = min(1.0, 880.0 / max(1.0, width))
         commit(CanvasChange(addedItems: [item]))
         selectedItem = item.id
     }
