@@ -169,7 +169,16 @@ final class TwoPhonesTests: XCTestCase {
         let item = try dani.space.send(png: png, paper: .yellow, delivery: .now)
         try await waitFor("note") { noa.space.latestReceived?.id == item.id }
         step("note visible")
-        try await FeedClient().refresh()
+        // The local emulator freezes for up to 15 s while it starts its function processes. The app
+        // recovers at its next refresh, and so does this. Any other error still fails the test.
+        for attempt in 1...3 {
+            do {
+                try await FeedClient().refresh()
+                break
+            } catch let error as URLError where error.code == .timedOut && attempt < 3 {
+                print("LN_RETRY feed: attempt \(attempt) timed out")
+            }
+        }
         step("feed with picture")
         XCTAssertEqual(store.state.note?.id, item.id)
         XCTAssertEqual(store.state.authorName, "דני")
