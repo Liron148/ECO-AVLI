@@ -11,6 +11,8 @@
 | [docs/3-HOW-IT-WORKS.md](docs/3-HOW-IT-WORKS.md) | ארכיטקטורה, מהירות עדכון, מגבלות של Apple, אבטחה |
 | [docs/4-TESTING.md](docs/4-TESTING.md) | מה נבדק אוטומטית, ומה בודקים ביד על שני מכשירים |
 
+**גרסה חינמית, בלי מנוי Apple ובלי Mac:** [free/README.md](free/README.md). רצה בתוך אפליקציית Scriptable, עם אותו עיצוב.
+
 ## מבנה התיקיות
 
 ```

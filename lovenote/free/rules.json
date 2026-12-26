@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "$room.length >= 32",
+        ".write": "$room.length >= 32"
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@ name: LoveNote
 
 on:
   push:
-    paths: ['lovenote/**', '!lovenote/**.md', '.github/workflows/lovenote.yml']
+    paths: ['lovenote/**', '!lovenote/**.md', '!lovenote/free/**', '.github/workflows/lovenote.yml']
   workflow_dispatch:
 
 permissions:
