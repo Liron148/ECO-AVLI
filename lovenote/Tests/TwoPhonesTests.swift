@@ -35,8 +35,10 @@ final class TwoPhonesTests: XCTestCase {
     private func makePair() async throws -> (Phone, Phone) {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["LN_EMULATOR_HOST"] != nil, "emulators are not running")
         let a = try await makeBackend("דני"), b = try await makeBackend("נועה")
-        let code = try XCTUnwrap(try await a.call("createInvite")["code"] as? String)
-        let couple = try XCTUnwrap(try await b.call("redeemInvite", ["code": code])["coupleId"] as? String)
+        let invite = try await a.call("createInvite")
+        let code = try XCTUnwrap(invite["code"] as? String)
+        let pairing = try await b.call("redeemInvite", ["code": code])
+        let couple = try XCTUnwrap(pairing["coupleId"] as? String)
         try await a.refreshToken()
         try await b.refreshToken()
         func phone(_ mine: Backend, _ other: Backend) -> Phone {

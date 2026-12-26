@@ -27,11 +27,7 @@ jobs:
         working-directory: lovenote/firebase/tests
 
   ios:
-    # Two kinds of Mac, because GitHub sometimes runs out of one of them.
-    strategy:
-      fail-fast: false
-      matrix: { os: [macos-26, macos-26-intel] }
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-26-intel # Apple silicon runners were out of capacity
     timeout-minutes: 75
     defaults:
       run: { working-directory: lovenote }
@@ -66,9 +62,12 @@ jobs:
           mkdir -p out
           [ -d result.xcresult ] && xcrun xcresulttool export attachments --path result.xcresult --output-path out || true
           cp firebase/tests/received-from-app.png *.log out/ 2>/dev/null || true
+      - name: Screenshots, small, in the log
+        if: always()
+        run: python3 scripts/ci-screenshots.py out
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'lovenote-${{ matrix.os }}', path: lovenote/out }
+        with: { name: lovenote-results, path: lovenote/out }
 
   device-build:
     runs-on: macos-26-intel
