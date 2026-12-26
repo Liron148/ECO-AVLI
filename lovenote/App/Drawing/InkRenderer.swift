@@ -131,12 +131,18 @@ enum InkRenderer {
         ])
     }
 
+    /// The handwriting face leans past its measured width, so it always gets room around it.
+    private static func margin(of item: CanvasItem) -> CGSize {
+        if isLabel(item) { return CGSize(width: 60, height: 24) }
+        return item.kind == .text ? CGSize(width: 34, height: 14) : .zero
+    }
+
     /// Unrotated, unscaled size in note units.
     static func size(of item: CanvasItem) -> CGSize {
         var size = attributedText(for: item).boundingRect(
             with: CGSize(width: 4000, height: 4000), options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil).size
-        size = CGSize(width: ceil(size.width), height: ceil(size.height))
-        return isLabel(item) ? CGSize(width: size.width + 72, height: size.height + 28) : size
+        let margin = margin(of: item)
+        return CGSize(width: ceil(size.width) + margin.width * 2, height: ceil(size.height) + margin.height * 2)
     }
 
     static func draw(_ item: CanvasItem, in context: CGContext) {
@@ -156,8 +162,8 @@ enum InkRenderer {
             context.setFillColor(UIColor(hexString: item.color).cgColor)
             context.addPath(CGPath(roundedRect: rect, cornerWidth: 34, cornerHeight: 34, transform: nil))
             context.fillPath()
-            rect = rect.insetBy(dx: 36, dy: 14)
         }
+        rect = rect.insetBy(dx: margin(of: item).width, dy: margin(of: item).height)
         UIGraphicsPushContext(context)
         attributedText(for: item).draw(with: rect, options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
         UIGraphicsPopContext()
