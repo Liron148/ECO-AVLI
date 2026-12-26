@@ -2,7 +2,7 @@ name: LoveNote
 
 on:
   push:
-    paths: ['lovenote/**', '.github/workflows/lovenote.yml']
+    paths: ['lovenote/**', '!lovenote/**.md', '.github/workflows/lovenote.yml']
   workflow_dispatch:
 
 permissions:
@@ -27,8 +27,12 @@ jobs:
         working-directory: lovenote/firebase/tests
 
   ios:
-    runs-on: macos-26
-    timeout-minutes: 60
+    # Two kinds of Mac, because GitHub sometimes runs out of one of them.
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-26, macos-26-intel] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
     defaults:
       run: { working-directory: lovenote }
     steps:
@@ -52,7 +56,7 @@ jobs:
           set -o pipefail
           xcodebuild build-for-testing -project LoveNote.xcodeproj -scheme LoveNote \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build -clonedSourcePackagesDirPath ~/spm \
-            ONLY_ACTIVE_ARCH=YES ARCHS=arm64 2>&1 | tee build.log | grep -E 'error:|warning: .*lovenote|BUILD|TEST BUILD' | sort -u || true
+            ARCHS=$(uname -m) 2>&1 | tee build.log | grep -E 'error:|warning: .*lovenote|BUILD|TEST BUILD' | sort -u || true
           grep -q 'TEST BUILD SUCCEEDED' build.log
       - name: Test on a simulator with the Firebase emulators
         run: bash scripts/ci-test.sh
@@ -64,10 +68,10 @@ jobs:
           cp firebase/tests/received-from-app.png *.log out/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: lovenote-results, path: lovenote/out }
+        with: { name: 'lovenote-${{ matrix.os }}', path: lovenote/out }
 
   device-build:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 60
     defaults:
       run: { working-directory: lovenote }
