@@ -32,7 +32,7 @@ xcodebuild test-without-building -project LoveNote.xcodeproj -scheme LoveNote -d
   -derivedDataPath build -clonedSourcePackagesDirPath ~/spm -resultBundlePath result.xcresult \
   -parallel-testing-enabled NO > test.log 2>&1
 STATUS=$?
-grep -E "Test Case .*(passed|failed|skipped)|error:|LN_LATENCY|\*\* TEST" test.log | sort -u
+grep -E "Test Case .*(passed|failed|skipped)|error:|LN_LATENCY|LN_RETRY|LN_TREE|\*\* TEST" test.log | sort -u
 if [ $STATUS -eq 0 ]; then wait $PARTNER; STATUS=$?; else kill $PARTNER 2>/dev/null; fi
 cat partner.log
 echo "--- functions"; grep -E 'redeemInvite|createInvite|ERROR|rror:' emulators.log | cut -c1-300 | tail -30

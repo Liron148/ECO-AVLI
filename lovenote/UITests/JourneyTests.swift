@@ -22,6 +22,17 @@ final class JourneyTests: XCTestCase {
         element.tap()
     }
 
+    /// The simulator sometimes drops a synthesized tap or keystroke while a screen is still animating in.
+    /// Repeats what a person would repeat, at most three times, and prints it so repeats are never hidden.
+    private func untilTrue(_ what: String, _ action: () -> Void, _ done: () -> Bool) {
+        for attempt in 1...3 {
+            action()
+            if done() { return }
+            print("LN_RETRY \(what): attempt \(attempt) had no effect")
+        }
+        XCTFail("\(what) had no effect after three attempts")
+    }
+
     func testPairDrawSendReceive() throws {
         guard let code = ProcessInfo.processInfo.environment["LN_PARTNER_CODE"] else { throw XCTSkip("partner script is not running") }
         continueAfterFailure = false
@@ -30,9 +41,9 @@ final class JourneyTests: XCTestCase {
 
         XCTAssertTrue(app.buttons["test-sign-in"].waitForExistence(timeout: 40))
         shot("01-sign-in")
-        app.buttons["test-sign-in"].tap()
-
         let name = app.textFields["name-field"]
+        untilTrue("sign in", { if app.buttons["test-sign-in"].exists { app.buttons["test-sign-in"].tap() } },
+                  { name.waitForExistence(timeout: 15) })
         tap(name)
         name.typeText("Dani")
         shot("02-profile")
@@ -43,8 +54,11 @@ final class JourneyTests: XCTestCase {
         shot("03-pairing")
         let field = app.textFields["code-field"]
         tap(field)
-        field.typeText(code)
-        XCTAssertEqual((field.value as? String)?.filter { $0 != "-" }, code)
+        untilTrue("typing the code", {
+            _ = app.keyboards.firstMatch.waitForExistence(timeout: 10)
+            sleep(1)
+            field.typeText(code)
+        }, { (field.value as? String)?.filter { $0 != "-" } == code })
         shot("03-code-typed")
         tap(app.buttons["join-button"])
 

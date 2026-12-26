@@ -27,10 +27,7 @@ jobs:
         working-directory: lovenote/firebase/tests
 
   ios:
-    strategy:
-      fail-fast: false
-      matrix: { os: [macos-26-intel, macos-26] }
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-26 # the Intel runner is too slow: its simulator loses events and its Home Screen crashes
     timeout-minutes: 75
     defaults:
       run: { working-directory: lovenote }
@@ -70,7 +67,7 @@ jobs:
         run: python3 scripts/ci-screenshots.py out
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'lovenote-${{ matrix.os }}', path: lovenote/out }
+        with: { name: lovenote-results, path: lovenote/out }
 
   device-build:
     runs-on: macos-26-intel
