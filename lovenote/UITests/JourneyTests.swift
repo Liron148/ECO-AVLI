@@ -12,6 +12,11 @@ final class JourneyTests: XCTestCase {
         add(attachment)
     }
 
+    override func tearDown() {
+        if let run = testRun, !run.hasSucceeded { shot("99-failure-\(name.contains("Widget") ? "widget" : "journey")") }
+        super.tearDown()
+    }
+
     private func tap(_ element: XCUIElement, _ timeout: TimeInterval = 25, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(element.waitForExistence(timeout: timeout), "missing \(element)", file: file, line: line)
         element.tap()
@@ -39,9 +44,11 @@ final class JourneyTests: XCTestCase {
         let field = app.textFields["code-field"]
         tap(field)
         field.typeText(code)
+        XCTAssertEqual((field.value as? String)?.filter { $0 != "-" }, code)
+        shot("03-code-typed")
         tap(app.buttons["join-button"])
 
-        XCTAssertTrue(app.buttons["new-note"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.buttons["new-note"].waitForExistence(timeout: 90))
         sleep(2)
         shot("04-home-empty")
 

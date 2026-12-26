@@ -185,11 +185,10 @@ struct HeartsFrame: View {
                     let t = (time - heart.delay) / 1.25
                     guard t > 0, t < 1 else { continue }
                     let eased = 1 - pow(1 - t, 3)
-                    let rect = CGRect(x: heart.x * size.width + sin(t * 4) * heart.sway - heart.size / 2,
-                                      y: size.height * (0.86 - 0.72 * eased), width: heart.size, height: heart.size)
+                    let center = CGPoint(x: heart.x * size.width + sin(t * 4) * heart.sway, y: size.height * (0.86 - 0.72 * eased))
                     context.opacity = min(1, t * 6) * (1 - pow(t, 3))
                     context.draw(Text(Image(systemName: "heart.fill")).font(.system(size: heart.size))
-                        .foregroundStyle(heart.tint ? Theme.heart : Color(UIColor(hex: 0xFF9DB0))), in: rect)
+                        .foregroundStyle(heart.tint ? Theme.heart : Color(UIColor(hex: 0xFF9DB0))), at: center)
                 }
             }
     }

@@ -35,5 +35,6 @@ STATUS=$?
 grep -E "Test Case .*(passed|failed|skipped)|error:|LN_LATENCY|\*\* TEST" test.log | sort -u
 if [ $STATUS -eq 0 ]; then wait $PARTNER; STATUS=$?; else kill $PARTNER 2>/dev/null; fi
 cat partner.log
+echo "--- functions"; grep -E 'redeemInvite|createInvite|ERROR|rror:' emulators.log | cut -c1-300 | tail -30
 pkill -f 'emulators:start' || true
 exit $STATUS
