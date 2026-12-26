@@ -10,10 +10,16 @@ print(sorted(pick)[-1][1])")
 xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b > /dev/null
 
 export PATH="$PWD/firebase/tests/node_modules/.bin:$PATH"
+export FUNCTIONS_DISCOVERY_TIMEOUT=180 # slow CI machines
 node firebase/tests/prepare.js
 (cd firebase && DATABASE_URL=https://demo-lovenote-default-rtdb.firebaseio.com \
   firebase emulators:start --project demo-lovenote --only auth,database,storage,functions > ../emulators.log 2>&1) &
-for _ in $(seq 90); do grep -q 'All emulators ready' emulators.log && break; sleep 1; done
+for _ in $(seq 240); do
+  grep -q 'All emulators ready' emulators.log && grep -q 'Loaded functions definitions' emulators.log && break
+  sleep 1
+done
+grep -vE '^>|Beginning|Finished' emulators.log | tail -25
+[ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:5001/demo-lovenote/europe-west1/api/feed)" = 401 ] || { echo "functions emulator is not answering"; exit 1; }
 
 rm -f firebase/tests/partner-code.txt
 node firebase/tests/partner.js > partner.log 2>&1 &
