@@ -42,10 +42,7 @@ async function pushToUser(uid, alert) {
 exports.pushToUser = pushToUser;
 
 exports.notifyNote = async (cid, noteId, note) => {
-  const to = await // "מנועה" but "מ-Noa"
-const from = (name) => (/^[א-ת]/.test(name) ? `מ${name}` : `מ-${name}`);
-
-exports.partnerOf(cid, note.authorId);
+  const to = await exports.partnerOf(cid, note.authorId);
   if (!to) return;
   const [title, body] = note.sealed
     ? ['מחכה לך הפתעה סגורה 🎁', 'היא תיפתח לבד כשיגיע הזמן']
