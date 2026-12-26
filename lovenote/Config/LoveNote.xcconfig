@@ -1,0 +1,18 @@
+// Project identity. Do not edit here: run scripts/setup.command, which writes your values to
+// Config/Local.xcconfig (kept only on your Mac).
+
+LN_BUNDLE_ID = com.example.lovenote
+LN_TEAM_ID =
+LN_LINK_DOMAIN = demo-lovenote.web.app
+
+#include? "Local.xcconfig"
+
+LN_APP_GROUP = group.$(LN_BUNDLE_ID)
+DEVELOPMENT_TEAM = $(LN_TEAM_ID)
+CODE_SIGN_STYLE = Automatic
+
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+TARGETED_DEVICE_FAMILY = 1
+SWIFT_VERSION = 5.0

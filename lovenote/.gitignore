@@ -1,0 +1,19 @@
+node_modules/
+.DS_Store
+xcuserdata/
+DerivedData/
+build/
+*.xcresult
+*.log
+# Secrets and personal configuration – never commit these
+*.p8
+GoogleService-Info.plist
+firebase/functions/.env
+firebase/functions/.env.*
+!firebase/functions/.env.demo-lovenote
+firebase/functions/.secret.local
+firebase/tests/.fake-apns-public.pem
+firebase/.firebase/
+Config/Local.xcconfig
+firebase/tests/partner-code.txt
+firebase/tests/received-from-app.png

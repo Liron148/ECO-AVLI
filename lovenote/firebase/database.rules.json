@@ -1,0 +1,129 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || (root.child('users').child(auth.uid).child('coupleId').exists() && root.child('users').child(auth.uid).child('coupleId').val() === data.child('coupleId').val()))",
+        "profile": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['name', 'updatedAt'])",
+          "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40" },
+          "avatar": { ".validate": "newData.isString() && newData.val().length <= 90000" },
+          "updatedAt": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+
+    "couples": {
+      "$cid": {
+        ".read": "auth != null && data.child('members').child(auth.uid).val() === true",
+        "metDate": {
+          ".write": "auth != null && root.child('couples').child($cid).child('members').child(auth.uid).val() === true",
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+        }
+      }
+    },
+
+    "notes": {
+      "$cid": {
+        ".read": "auth != null && root.child('couples').child($cid).child('members').child(auth.uid).val() === true",
+        ".indexOn": ["createdAt", "authorId"],
+        "$noteId": {
+          ".write": "auth != null && root.child('couples').child($cid).child('members').child(auth.uid).val() === true && ((!data.exists() && newData.child('authorId').val() === auth.uid) || (data.exists() && !newData.exists() && data.child('authorId').val() === auth.uid && data.child('sealed').val() !== true))",
+          ".validate": "newData.hasChildren(['authorId', 'createdAt', 'paper']) && $noteId.matches(/^[A-Za-z0-9_-]{8,64}$/)",
+          "authorId": { ".validate": "newData.isString()" },
+          "createdAt": { ".validate": "newData.val() === now || newData.val() === data.val()" },
+          "paper": { ".validate": "newData.isString() && newData.val().matches(/^(yellow|pink|cream|lavender)$/)" },
+          "reactions": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && root.child('couples').child($cid).child('members').child(auth.uid).val() === true && root.child('notes').child($cid).child($noteId).exists()",
+              ".validate": "($uid === auth.uid || newData.val() === data.val()) && newData.isString() && newData.val().matches(/^(❤️|🥹|😘|😂)$/)"
+            }
+          },
+          "favorites": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && root.child('couples').child($cid).child('members').child(auth.uid).val() === true && root.child('notes').child($cid).child($noteId).exists()",
+              ".validate": "($uid === auth.uid || newData.val() === data.val()) && newData.val() === true"
+            }
+          },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+
+    "pending": {
+      "$cid": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid && root.child('couples').child($cid).child('members').child(auth.uid).val() === true",
+          "$noteId": {
+            ".write": "auth != null && auth.uid === $uid && root.child('couples').child($cid).child('members').child(auth.uid).val() === true && (!data.exists() || !newData.exists())",
+            ".validate": "newData.hasChildren(['mode', 'dueAt', 'paper', 'createdAt']) && $noteId.matches(/^[A-Za-z0-9_-]{8,64}$/)",
+            "mode": { ".validate": "newData.val() === 'scheduled' || newData.val() === 'surprise'" },
+            "dueAt": { ".validate": "newData.isNumber() && newData.val() < now + 31622400000" },
+            "createdAt": { ".validate": "newData.val() === now" },
+            "paper": { ".validate": "newData.isString() && newData.val().matches(/^(yellow|pink|cream|lavender)$/)" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    },
+
+    "live": {
+      "$cid": {
+        ".read": "auth != null && root.child('couples').child($cid).child('members').child(auth.uid).val() === true",
+        "strokes": {
+          ".write": "auth != null && root.child('couples').child($cid).child('members').child(auth.uid).val() === true && !newData.exists()",
+          "$id": {
+            ".write": "auth != null && root.child('couples').child($cid).child('members').child(auth.uid).val() === true",
+            ".validate": "newData.hasChildren(['tool', 'color', 'width', 'order', 'points'])",
+            "tool": { ".validate": "newData.isString() && newData.val().matches(/^(pen|pencil|marker|eraser)$/)" },
+            "color": { ".validate": "newData.isString() && newData.val().matches(/^[0-9A-F]{6}$/)" },
+            "width": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 200" },
+            "order": { ".validate": "newData.isNumber()" },
+            "points": { ".validate": "newData.isString() && newData.val().length <= 200000" },
+            "$other": { ".validate": false }
+          }
+        },
+        "items": {
+          ".write": "auth != null && root.child('couples').child($cid).child('members').child(auth.uid).val() === true && !newData.exists()",
+          "$id": {
+            ".write": "auth != null && root.child('couples').child($cid).child('members').child(auth.uid).val() === true",
+            ".validate": "newData.hasChildren(['kind', 'text', 'color', 'x', 'y', 'scale', 'rotation', 'order'])",
+            "kind": { ".validate": "newData.val() === 'text' || newData.val() === 'sticker'" },
+            "text": { ".validate": "newData.isString() && newData.val().length <= 300" },
+            "color": { ".validate": "newData.isString() && newData.val().matches(/^[0-9A-F]{6}$/)" },
+            "x": { ".validate": "newData.isNumber()" },
+            "y": { ".validate": "newData.isNumber()" },
+            "scale": { ".validate": "newData.isNumber()" },
+            "rotation": { ".validate": "newData.isNumber()" },
+            "order": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        },
+        "partials": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('couples').child($cid).child('members').child(auth.uid).val() === true",
+            "id": { ".validate": "newData.isString() && newData.val().length <= 64" },
+            "tool": { ".validate": "newData.isString() && newData.val().matches(/^(pen|pencil|marker|eraser)$/)" },
+            "color": { ".validate": "newData.isString() && newData.val().matches(/^[0-9A-F]{6}$/)" },
+            "width": { ".validate": "newData.isNumber()" },
+            "order": { ".validate": "newData.isNumber()" },
+            "chunks": { "$n": { ".validate": "newData.isString() && newData.val().length <= 20000" } },
+            "$other": { ".validate": false }
+          }
+        },
+        "presence": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('couples').child($cid).child('members').child(auth.uid).val() === true",
+            ".validate": "newData.isNumber()"
+          }
+        }
+      }
+    },
+
+    "due": { ".indexOn": ["dueAt", "cid"] }
+  }
+}

@@ -1,0 +1,1116 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		018A521FDD31205051D00710 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C62F479859E2C77509AD7A01 /* Theme.swift */; };
+		06D298BBA96E6EA0570DEA96 /* GveretLevin-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 51D8E05C8865A4BDF94D067E /* GveretLevin-Regular.ttf */; };
+		0C1E0BFB7A8109179D6995A6 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 470B89067264A0C675AD8644 /* HomeView.swift */; };
+		1262D238D1DB888B4285FFBE /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3681788EF65DF9662275E2C1 /* Foundation.framework */; };
+		1378CCD2571497694491F583 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F2FEF8D07AEED2A5BFEE00 /* Models.swift */; };
+		149D266B51FBEC9BB21B16C6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2FC30D8376AE0C7D9DE800F1 /* PrivacyInfo.xcprivacy */; };
+		174734D5CFC37520C4C4B96A /* Backend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 478841330C470F2B311B066C /* Backend.swift */; };
+		18BCC8E918D4198FC9DA192C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3681788EF65DF9662275E2C1 /* Foundation.framework */; };
+		1AFC7B93BD439D077087FFD8 /* FirebaseFunctions in Frameworks */ = {isa = PBXBuildFile; productRef = EA93DFE7DB7165B1B7A59096 /* FirebaseFunctions */; };
+		2A5154B3914EB764835AEACB /* DeviceCredential.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E1FDE3B14DDF67FEDC25004 /* DeviceCredential.swift */; };
+		2CE49696A89623E2E083063E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C501EBED8730EE0D0CC93D6F /* SettingsView.swift */; };
+		33321442861114A42AC7EAF6 /* InkModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22344B3C79E300CEBC5B41DD /* InkModels.swift */; };
+		382B657164B3075D3506EF94 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419FF819372D616E5F53D23F /* RootView.swift */; };
+		3A135A7CBD660E9AB24D698A /* FeedClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2062B5319F0F08DB7A45FA0 /* FeedClient.swift */; };
+		3C63738580A5F02048F2F989 /* Shared.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69320CF58A54C2E9F8DC38EC /* Shared.xcassets */; };
+		3D8065269BD6C4F577145532 /* LoveNoteWidget.appex in Embed Extensions */ = {isa = PBXBuildFile; fileRef = E5AAD6C12F595D27071CA199 /* LoveNoteWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4189F99A89FFB2D6DA85EA56 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C86FD175BE66F2E32A35E99 /* ProfileView.swift */; };
+		42FEAC3E7AF792BFBAB17573 /* JourneyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C768125118DF5A76E24E199 /* JourneyTests.swift */; };
+		45B909496E028A0AC253FBDB /* NoteFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEA47EABE73FF6765AF3DD52 /* NoteFace.swift */; };
+		47708B6B29B3F1CFA81C3CA2 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3681788EF65DF9662275E2C1 /* Foundation.framework */; };
+		4A789DD85A7E55FB967ED2AA /* NoteFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEA47EABE73FF6765AF3DD52 /* NoteFace.swift */; };
+		4E78310F4544CF94FF95AE66 /* GveretLevin-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 51D8E05C8865A4BDF94D067E /* GveretLevin-Regular.ttf */; };
+		504257DA840F476D2CBD9BF2 /* InkCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72F78A1A61F168C58A5F04B7 /* InkCanvasView.swift */; };
+		5070853A5FC8D840713985FE /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3681788EF65DF9662275E2C1 /* Foundation.framework */; };
+		58B2EC1A1511DABB06631944 /* LoveNoteWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8939A4A34BF0229DF87B84DC /* LoveNoteWidget.swift */; };
+		5B80997D1EEF677F8229380F /* TwoPhonesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08146BBF389698A5731BA60A /* TwoPhonesTests.swift */; };
+		5D8839CF1803AA46F5FD5A1E /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EDFF1737FEC23ED4EE9E119 /* AppEnvironment.swift */; };
+		600350C1ADA904374A3A91F9 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C62F479859E2C77509AD7A01 /* Theme.swift */; };
+		67DBAF54E5AA7DEC047997BF /* DeviceCredential.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E1FDE3B14DDF67FEDC25004 /* DeviceCredential.swift */; };
+		6AE4BF405C1525B7F26A55D3 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = ED173FBD3F2F93F78E766711 /* FirebaseAuth */; };
+		6E73DEDC5B05538861E84F25 /* InkRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FB489E3AC69C109123DB9CC /* InkRenderer.swift */; };
+		71119448D858C9EE89633FA9 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = A62ED46A1359C8327F70EEE3 /* FirebaseStorage */; };
+		71E78976492298C86F8ED1B5 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3681788EF65DF9662275E2C1 /* Foundation.framework */; };
+		72481F30E373C7F72997412A /* SharedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 125F98B1194486148BAC0A4D /* SharedModels.swift */; };
+		7D731D46A2D6B5E0A1392B97 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A529FEF097C48188EFA4C5C /* SharedStore.swift */; };
+		7FD6274AA33B6874C79D7817 /* FeedClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2062B5319F0F08DB7A45FA0 /* FeedClient.swift */; };
+		8421EA6AA640BDE99CAB8DB7 /* DeviceCredential.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E1FDE3B14DDF67FEDC25004 /* DeviceCredential.swift */; };
+		8EAD5463CBBBDD8CAC6A5E95 /* LiveCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C1514B7D3D33EE88EF6AD6 /* LiveCanvas.swift */; };
+		9FF0728F145FF4BDB9944C74 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = F60FDB19C0E7D13C35F38F7F /* OFL.txt */; };
+		A00025CBE7D0C11C2705C24B /* PairingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6551A501E590C2B8F4BBDE2 /* PairingView.swift */; };
+		AAFC592074B4ACE9ABEBE9D3 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A529FEF097C48188EFA4C5C /* SharedStore.swift */; };
+		AEB38A2906A0B5710BCADE0C /* SharedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 125F98B1194486148BAC0A4D /* SharedModels.swift */; };
+		B08074464414A24A967441A6 /* AppleSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 164A9CA15A01F2F5F0C71DC5 /* AppleSignIn.swift */; };
+		B19DBBE74BDCB23A3EBA56E0 /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19582DF861C6AE7EA3064682 /* GalleryView.swift */; };
+		B40F1BFE6DFBDE0A775ACD11 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C4950B8430762EFD77AA0F73 /* InfoPlist.strings */; };
+		B67B4E9D53EEE792421D4BBD /* FeedClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2062B5319F0F08DB7A45FA0 /* FeedClient.swift */; };
+		B6D8250F7EF5EA8F64197DFF /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A529FEF097C48188EFA4C5C /* SharedStore.swift */; };
+		B8303F5E7FB5E1D63793BDEB /* DrawingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 424307F6CCCE028F828E5C84 /* DrawingScreen.swift */; };
+		B891832AA77344EE7B45F133 /* SharedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 125F98B1194486148BAC0A4D /* SharedModels.swift */; };
+		C267B05ABFA5033A01BF0F38 /* WidgetScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BAF0FA4A71D0CD4B3B4CAA1 /* WidgetScreens.swift */; };
+		C7885081F12F54DAD89A31C5 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EDFF1737FEC23ED4EE9E119 /* AppEnvironment.swift */; };
+		CBDC18A470B3758047EC37EA /* CoupleSpace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D3512546A94530542AD341 /* CoupleSpace.swift */; };
+		D0CA17E5CFC438E9FAACC238 /* DrawingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6E2CD5E3A81B10D52770F1F /* DrawingTests.swift */; };
+		D2DF3CF3A3ADA88FD6A4664D /* Shared.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69320CF58A54C2E9F8DC38EC /* Shared.xcassets */; };
+		DA805DDEBE779AFA77D4AB14 /* LoveNoteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA8ABAFCAEA83008DCA27F75 /* LoveNoteApp.swift */; };
+		DB5A2E041782AD2A4D60B353 /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = 3F69BFEA932B143910C3BC95 /* FirebaseDatabase */; };
+		DC0F2C605D108A51CB96D9D6 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EDFF1737FEC23ED4EE9E119 /* AppEnvironment.swift */; };
+		DCF857092DF47DC719ABC98F /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F5BEC8A894E3B57A0DC4953 /* Components.swift */; };
+		DF32702D2A6CA3CA98C2C18F /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = CA8F2DE1085A07191FEBBD8B /* FirebaseCore */; };
+		E15FDF11B178FADBD6A02987 /* DrawingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6470474C2E816E3F130AD919 /* DrawingModel.swift */; };
+		E3D359F034A0EAB7AE57092C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DD8E32848EA32BEBF42F3C3D /* Assets.xcassets */; };
+		E782CC8FEEF8847601BC180E /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 4AE66B7BF66694E18C9FEDA0 /* InfoPlist.strings */; };
+		EE9BDE64F8BE268D03F75273 /* LoveNoteNotifications.appex in Embed Extensions */ = {isa = PBXBuildFile; fileRef = 152946A9BA7088B7365FA40A /* LoveNoteNotifications.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F25CD62BBAD32F0690FAB525 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25A204E6D3ADB7CB66600E97 /* NotificationService.swift */; };
+		F4128CD3E2ACED36D9D3525F /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD2B0813AAD74666609EEA1B /* AppModel.swift */; };
+		FEACBB2F0436264DE407A936 /* Outbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 160DB755C0878134713CA3FB /* Outbox.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0A823FDD9560A00775F8624C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 48F8352A2DB4026F863301FA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D84DDC554922865AF87DFD8A;
+			remoteInfo = LoveNote;
+		};
+		16336ABB2A42C1E7AEBEF357 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 48F8352A2DB4026F863301FA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D84DDC554922865AF87DFD8A;
+			remoteInfo = LoveNote;
+		};
+		43F6F51E9A1ADEA2278B3400 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 48F8352A2DB4026F863301FA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0B9F35BBEA66E89DBF373820;
+			remoteInfo = LoveNoteWidget;
+		};
+		C7C3DDCF21576B6821F4D614 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 48F8352A2DB4026F863301FA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5ECAC30A3D828B06814232D3;
+			remoteInfo = LoveNoteNotifications;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9B0CC83F781D0978CC387421 /* Embed Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3D8065269BD6C4F577145532 /* LoveNoteWidget.appex in Embed Extensions */,
+				EE9BDE64F8BE268D03F75273 /* LoveNoteNotifications.appex in Embed Extensions */,
+			);
+			name = "Embed Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		08146BBF389698A5731BA60A /* TwoPhonesTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TwoPhonesTests.swift; sourceTree = "<group>"; };
+		08D9D0F7DBCECBB77EE5C260 /* LoveNoteWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = LoveNoteWidget.entitlements; sourceTree = "<group>"; };
+		10D3512546A94530542AD341 /* CoupleSpace.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CoupleSpace.swift; sourceTree = "<group>"; };
+		10F2FEF8D07AEED2A5BFEE00 /* Models.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		125F98B1194486148BAC0A4D /* SharedModels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SharedModels.swift; sourceTree = "<group>"; };
+		152946A9BA7088B7365FA40A /* LoveNoteNotifications.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LoveNoteNotifications.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		160DB755C0878134713CA3FB /* Outbox.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Outbox.swift; sourceTree = "<group>"; };
+		164A9CA15A01F2F5F0C71DC5 /* AppleSignIn.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppleSignIn.swift; sourceTree = "<group>"; };
+		19582DF861C6AE7EA3064682 /* GalleryView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GalleryView.swift; sourceTree = "<group>"; };
+		1DC81069495AED4278866CB6 /* he */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = he; path = he.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		22344B3C79E300CEBC5B41DD /* InkModels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InkModels.swift; sourceTree = "<group>"; };
+		25A204E6D3ADB7CB66600E97 /* NotificationService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		2A529FEF097C48188EFA4C5C /* SharedStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SharedStore.swift; sourceTree = "<group>"; };
+		2C86FD175BE66F2E32A35E99 /* ProfileView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		2FC30D8376AE0C7D9DE800F1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		3681788EF65DF9662275E2C1 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		419FF819372D616E5F53D23F /* RootView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		420C7003B94F192B23A190AA /* LoveNote.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = LoveNote.xcconfig; sourceTree = "<group>"; };
+		424307F6CCCE028F828E5C84 /* DrawingScreen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DrawingScreen.swift; sourceTree = "<group>"; };
+		470B89067264A0C675AD8644 /* HomeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		478841330C470F2B311B066C /* Backend.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Backend.swift; sourceTree = "<group>"; };
+		4829660360C27F2F95CBAAB6 /* NotificationService.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = NotificationService.entitlements; sourceTree = "<group>"; };
+		4C768125118DF5A76E24E199 /* JourneyTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JourneyTests.swift; sourceTree = "<group>"; };
+		4F5BEC8A894E3B57A0DC4953 /* Components.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		51D8E05C8865A4BDF94D067E /* GveretLevin-Regular.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = "GveretLevin-Regular.ttf"; sourceTree = "<group>"; };
+		5592FBEE0639485C2A8C1E5F /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5BAF0FA4A71D0CD4B3B4CAA1 /* WidgetScreens.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetScreens.swift; sourceTree = "<group>"; };
+		6470474C2E816E3F130AD919 /* DrawingModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DrawingModel.swift; sourceTree = "<group>"; };
+		69320CF58A54C2E9F8DC38EC /* Shared.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Shared.xcassets; sourceTree = "<group>"; };
+		6E1FDE3B14DDF67FEDC25004 /* DeviceCredential.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeviceCredential.swift; sourceTree = "<group>"; };
+		6EDFF1737FEC23ED4EE9E119 /* AppEnvironment.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
+		6FB489E3AC69C109123DB9CC /* InkRenderer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InkRenderer.swift; sourceTree = "<group>"; };
+		72F78A1A61F168C58A5F04B7 /* InkCanvasView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InkCanvasView.swift; sourceTree = "<group>"; };
+		8939A4A34BF0229DF87B84DC /* LoveNoteWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LoveNoteWidget.swift; sourceTree = "<group>"; };
+		B5D832A6ADA925F87DE38928 /* LoveNote.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = LoveNote.entitlements; sourceTree = "<group>"; };
+		B98FF16D45B4F574E9D5D84F /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BEA47EABE73FF6765AF3DD52 /* NoteFace.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NoteFace.swift; sourceTree = "<group>"; };
+		C2062B5319F0F08DB7A45FA0 /* FeedClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FeedClient.swift; sourceTree = "<group>"; };
+		C501EBED8730EE0D0CC93D6F /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		C62F479859E2C77509AD7A01 /* Theme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		CD2B0813AAD74666609EEA1B /* AppModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		D6551A501E590C2B8F4BBDE2 /* PairingView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PairingView.swift; sourceTree = "<group>"; };
+		D9C1514B7D3D33EE88EF6AD6 /* LiveCanvas.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveCanvas.swift; sourceTree = "<group>"; };
+		DD8E32848EA32BEBF42F3C3D /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E1E1DBC8C7D30954D16032E6 /* LoveNote.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LoveNote.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E5AAD6C12F595D27071CA199 /* LoveNoteWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LoveNoteWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EA8ABAFCAEA83008DCA27F75 /* LoveNoteApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LoveNoteApp.swift; sourceTree = "<group>"; };
+		F22B72AEE8EBB164BE72EBB1 /* LoveNoteUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LoveNoteUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F324F846D19309CB2639A514 /* he */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = he; path = he.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		F60FDB19C0E7D13C35F38F7F /* OFL.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = OFL.txt; sourceTree = "<group>"; };
+		F6E2CD5E3A81B10D52770F1F /* DrawingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DrawingTests.swift; sourceTree = "<group>"; };
+		F740BFB1D5AF0AEE9098AD26 /* LoveNoteTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LoveNoteTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F9B5FD3516A31122C8DF5CBC /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1BE6809C9728C12694B5C960 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1262D238D1DB888B4285FFBE /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2D5E93C597B379EA4BFC11AB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5070853A5FC8D840713985FE /* Foundation.framework in Frameworks */,
+				6AE4BF405C1525B7F26A55D3 /* FirebaseAuth in Frameworks */,
+				DF32702D2A6CA3CA98C2C18F /* FirebaseCore in Frameworks */,
+				DB5A2E041782AD2A4D60B353 /* FirebaseDatabase in Frameworks */,
+				1AFC7B93BD439D077087FFD8 /* FirebaseFunctions in Frameworks */,
+				71119448D858C9EE89633FA9 /* FirebaseStorage in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7CE462559BF3844F6A54FA86 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				18BCC8E918D4198FC9DA192C /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F8C3B036F3F3EABA7A43E15E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				47708B6B29B3F1CFA81C3CA2 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FDEA20C8B74AE51DC503F70E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				71E78976492298C86F8ED1B5 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		14D3A3E2EEAF098F49E39AE8 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				DD8E32848EA32BEBF42F3C3D /* Assets.xcassets */,
+				4CCF7C5774B8FFEAB9672757 /* Fonts */,
+				2FC30D8376AE0C7D9DE800F1 /* PrivacyInfo.xcprivacy */,
+				C4950B8430762EFD77AA0F73 /* InfoPlist.strings */,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		2D732E990ECD1FA613000017 /* Drawing */ = {
+			isa = PBXGroup;
+			children = (
+				6470474C2E816E3F130AD919 /* DrawingModel.swift */,
+				72F78A1A61F168C58A5F04B7 /* InkCanvasView.swift */,
+				22344B3C79E300CEBC5B41DD /* InkModels.swift */,
+				6FB489E3AC69C109123DB9CC /* InkRenderer.swift */,
+			);
+			name = Drawing;
+			path = Drawing;
+			sourceTree = "<group>";
+		};
+		4CCF7C5774B8FFEAB9672757 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				51D8E05C8865A4BDF94D067E /* GveretLevin-Regular.ttf */,
+				F60FDB19C0E7D13C35F38F7F /* OFL.txt */,
+			);
+			name = Fonts;
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		6264B7A25D07287C62DEDB71 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				6EDFF1737FEC23ED4EE9E119 /* AppEnvironment.swift */,
+				6E1FDE3B14DDF67FEDC25004 /* DeviceCredential.swift */,
+				C2062B5319F0F08DB7A45FA0 /* FeedClient.swift */,
+				BEA47EABE73FF6765AF3DD52 /* NoteFace.swift */,
+				69320CF58A54C2E9F8DC38EC /* Shared.xcassets */,
+				125F98B1194486148BAC0A4D /* SharedModels.swift */,
+				2A529FEF097C48188EFA4C5C /* SharedStore.swift */,
+				C62F479859E2C77509AD7A01 /* Theme.swift */,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		66DBD7F1283EAC03E7587B42 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				9F51161474AF6768B69CB409 /* Components */,
+				764ED860150ABC7219BD8C11 /* Core */,
+				2D732E990ECD1FA613000017 /* Drawing */,
+				B98FF16D45B4F574E9D5D84F /* Info.plist */,
+				B5D832A6ADA925F87DE38928 /* LoveNote.entitlements */,
+				14D3A3E2EEAF098F49E39AE8 /* Resources */,
+				8D95474273E825B4D120F42E /* Screens */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		6DBC0D1062EECA4CD9D8F916 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				F6E2CD5E3A81B10D52770F1F /* DrawingTests.swift */,
+				08146BBF389698A5731BA60A /* TwoPhonesTests.swift */,
+			);
+			name = Tests;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		764ED860150ABC7219BD8C11 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				CD2B0813AAD74666609EEA1B /* AppModel.swift */,
+				164A9CA15A01F2F5F0C71DC5 /* AppleSignIn.swift */,
+				478841330C470F2B311B066C /* Backend.swift */,
+				10D3512546A94530542AD341 /* CoupleSpace.swift */,
+				D9C1514B7D3D33EE88EF6AD6 /* LiveCanvas.swift */,
+				EA8ABAFCAEA83008DCA27F75 /* LoveNoteApp.swift */,
+				10F2FEF8D07AEED2A5BFEE00 /* Models.swift */,
+				160DB755C0878134713CA3FB /* Outbox.swift */,
+			);
+			name = Core;
+			path = Core;
+			sourceTree = "<group>";
+		};
+		8D95474273E825B4D120F42E /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				424307F6CCCE028F828E5C84 /* DrawingScreen.swift */,
+				19582DF861C6AE7EA3064682 /* GalleryView.swift */,
+				470B89067264A0C675AD8644 /* HomeView.swift */,
+				D6551A501E590C2B8F4BBDE2 /* PairingView.swift */,
+				2C86FD175BE66F2E32A35E99 /* ProfileView.swift */,
+				419FF819372D616E5F53D23F /* RootView.swift */,
+				C501EBED8730EE0D0CC93D6F /* SettingsView.swift */,
+				5BAF0FA4A71D0CD4B3B4CAA1 /* WidgetScreens.swift */,
+			);
+			name = Screens;
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		9A91C9395D75CFE878C4D83E /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F74BCFE6928D016AB5147307 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		9C8C972417261A8E5003C118 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				F9B5FD3516A31122C8DF5CBC /* Info.plist */,
+				08D9D0F7DBCECBB77EE5C260 /* LoveNoteWidget.entitlements */,
+				8939A4A34BF0229DF87B84DC /* LoveNoteWidget.swift */,
+				4AE66B7BF66694E18C9FEDA0 /* InfoPlist.strings */,
+			);
+			name = Widget;
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		9F51161474AF6768B69CB409 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				4F5BEC8A894E3B57A0DC4953 /* Components.swift */,
+			);
+			name = Components;
+			path = Components;
+			sourceTree = "<group>";
+		};
+		A9A6B2A1A80EE04F499C792A = {
+			isa = PBXGroup;
+			children = (
+				D15E518075A94E57233C661D /* Products */,
+				9A91C9395D75CFE878C4D83E /* Frameworks */,
+				B1A72110D2005E2241B55615 /* Config */,
+				6264B7A25D07287C62DEDB71 /* Shared */,
+				66DBD7F1283EAC03E7587B42 /* App */,
+				9C8C972417261A8E5003C118 /* Widget */,
+				D8E7C042EF55E4CD0F802E0F /* NotificationService */,
+				6DBC0D1062EECA4CD9D8F916 /* Tests */,
+				FD250D716A8C196C5021D4C0 /* UITests */,
+			);
+			sourceTree = "<group>";
+		};
+		B1A72110D2005E2241B55615 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				420C7003B94F192B23A190AA /* LoveNote.xcconfig */,
+			);
+			name = Config;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		D15E518075A94E57233C661D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E1E1DBC8C7D30954D16032E6 /* LoveNote.app */,
+				E5AAD6C12F595D27071CA199 /* LoveNoteWidget.appex */,
+				152946A9BA7088B7365FA40A /* LoveNoteNotifications.appex */,
+				F740BFB1D5AF0AEE9098AD26 /* LoveNoteTests.xctest */,
+				F22B72AEE8EBB164BE72EBB1 /* LoveNoteUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D8E7C042EF55E4CD0F802E0F /* NotificationService */ = {
+			isa = PBXGroup;
+			children = (
+				5592FBEE0639485C2A8C1E5F /* Info.plist */,
+				4829660360C27F2F95CBAAB6 /* NotificationService.entitlements */,
+				25A204E6D3ADB7CB66600E97 /* NotificationService.swift */,
+			);
+			name = NotificationService;
+			path = NotificationService;
+			sourceTree = "<group>";
+		};
+		F74BCFE6928D016AB5147307 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				3681788EF65DF9662275E2C1 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		FD250D716A8C196C5021D4C0 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				4C768125118DF5A76E24E199 /* JourneyTests.swift */,
+			);
+			name = UITests;
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0B9F35BBEA66E89DBF373820 /* LoveNoteWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6607CC23CBE495DCA54C57FD /* Build configuration list for PBXNativeTarget "LoveNoteWidget" */;
+			buildPhases = (
+				0CB6E07816F082FC71EBF993 /* Sources */,
+				7CE462559BF3844F6A54FA86 /* Frameworks */,
+				BCB487F38245E7671CC2C9F7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LoveNoteWidget;
+			productName = LoveNoteWidget;
+			productReference = E5AAD6C12F595D27071CA199 /* LoveNoteWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		5ECAC30A3D828B06814232D3 /* LoveNoteNotifications */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C34865C6A43802FE2790AEB6 /* Build configuration list for PBXNativeTarget "LoveNoteNotifications" */;
+			buildPhases = (
+				767DE9BF27781C84B7754F2F /* Sources */,
+				F8C3B036F3F3EABA7A43E15E /* Frameworks */,
+				6517733957BD133DA532C2EC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LoveNoteNotifications;
+			productName = LoveNoteNotifications;
+			productReference = 152946A9BA7088B7365FA40A /* LoveNoteNotifications.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		60E2BCBF3515B4C83D7205F1 /* LoveNoteTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 59DC5A6CB0155CBF6B99409B /* Build configuration list for PBXNativeTarget "LoveNoteTests" */;
+			buildPhases = (
+				3C3ED1CA138DCF63F3338FF3 /* Sources */,
+				1BE6809C9728C12694B5C960 /* Frameworks */,
+				DA34449D90E38584721A34E3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9050F6985D0A96467ADF3CCA /* PBXTargetDependency */,
+			);
+			name = LoveNoteTests;
+			productName = LoveNoteTests;
+			productReference = F740BFB1D5AF0AEE9098AD26 /* LoveNoteTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		CD180DC750E358E2A2C4D6BC /* LoveNoteUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2985F100FE350502C04B710E /* Build configuration list for PBXNativeTarget "LoveNoteUITests" */;
+			buildPhases = (
+				63026095235F044F352977F2 /* Sources */,
+				FDEA20C8B74AE51DC503F70E /* Frameworks */,
+				FF3BEB89A04227AA739434E0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2DA4572AF828AC27894258F7 /* PBXTargetDependency */,
+			);
+			name = LoveNoteUITests;
+			productName = LoveNoteUITests;
+			productReference = F22B72AEE8EBB164BE72EBB1 /* LoveNoteUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		D84DDC554922865AF87DFD8A /* LoveNote */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1DDBDDFD1B07D67C2FF6C8F8 /* Build configuration list for PBXNativeTarget "LoveNote" */;
+			buildPhases = (
+				C68887D7BA780C59B8CBA1BA /* Sources */,
+				2D5E93C597B379EA4BFC11AB /* Frameworks */,
+				2CB4B22941CE434AFDB8FFEE /* Resources */,
+				9B0CC83F781D0978CC387421 /* Embed Extensions */,
+				F9355990563959276E54678E /* Copy Firebase configuration */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				70ABCA1252F767211A60DF61 /* PBXTargetDependency */,
+				61239E0750DE2D73310B4FAE /* PBXTargetDependency */,
+			);
+			name = LoveNote;
+			packageProductDependencies = (
+				ED173FBD3F2F93F78E766711 /* FirebaseAuth */,
+				CA8F2DE1085A07191FEBBD8B /* FirebaseCore */,
+				3F69BFEA932B143910C3BC95 /* FirebaseDatabase */,
+				EA93DFE7DB7165B1B7A59096 /* FirebaseFunctions */,
+				A62ED46A1359C8327F70EEE3 /* FirebaseStorage */,
+			);
+			productName = LoveNote;
+			productReference = E1E1DBC8C7D30954D16032E6 /* LoveNote.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		48F8352A2DB4026F863301FA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 2620;
+			};
+			buildConfigurationList = F612EBCA735AECFDAA2DF475 /* Build configuration list for PBXProject "LoveNote" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = he;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				he,
+				Base,
+			);
+			mainGroup = A9A6B2A1A80EE04F499C792A;
+			minimizedProjectReferenceProxies = 0;
+			packageReferences = (
+				741A7041C23E1D395E2C6F5B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			preferredProjectObjectVersion = 100;
+			productRefGroup = D15E518075A94E57233C661D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D84DDC554922865AF87DFD8A /* LoveNote */,
+				0B9F35BBEA66E89DBF373820 /* LoveNoteWidget */,
+				5ECAC30A3D828B06814232D3 /* LoveNoteNotifications */,
+				60E2BCBF3515B4C83D7205F1 /* LoveNoteTests */,
+				CD180DC750E358E2A2C4D6BC /* LoveNoteUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2CB4B22941CE434AFDB8FFEE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D2DF3CF3A3ADA88FD6A4664D /* Shared.xcassets in Resources */,
+				E3D359F034A0EAB7AE57092C /* Assets.xcassets in Resources */,
+				06D298BBA96E6EA0570DEA96 /* GveretLevin-Regular.ttf in Resources */,
+				9FF0728F145FF4BDB9944C74 /* OFL.txt in Resources */,
+				149D266B51FBEC9BB21B16C6 /* PrivacyInfo.xcprivacy in Resources */,
+				B40F1BFE6DFBDE0A775ACD11 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6517733957BD133DA532C2EC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BCB487F38245E7671CC2C9F7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3C63738580A5F02048F2F989 /* Shared.xcassets in Resources */,
+				E782CC8FEEF8847601BC180E /* InfoPlist.strings in Resources */,
+				4E78310F4544CF94FF95AE66 /* GveretLevin-Regular.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA34449D90E38584721A34E3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FF3BEB89A04227AA739434E0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F9355990563959276E54678E /* Copy Firebase configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Firebase configuration";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "FILE=\"$SRCROOT/App/GoogleService-Info.plist\"\nif [ -f \"$FILE\" ]; then\n  cp \"$FILE\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\"\nelif [ \"$CONFIGURATION\" = \"Release\" ]; then\n  echo \"error: App/GoogleService-Info.plist is missing. See docs/1-SETUP.md\"; exit 1\nelse\n  echo \"warning: App/GoogleService-Info.plist is missing. See docs/1-SETUP.md\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0CB6E07816F082FC71EBF993 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C7885081F12F54DAD89A31C5 /* AppEnvironment.swift in Sources */,
+				67DBAF54E5AA7DEC047997BF /* DeviceCredential.swift in Sources */,
+				B67B4E9D53EEE792421D4BBD /* FeedClient.swift in Sources */,
+				45B909496E028A0AC253FBDB /* NoteFace.swift in Sources */,
+				AEB38A2906A0B5710BCADE0C /* SharedModels.swift in Sources */,
+				7D731D46A2D6B5E0A1392B97 /* SharedStore.swift in Sources */,
+				600350C1ADA904374A3A91F9 /* Theme.swift in Sources */,
+				58B2EC1A1511DABB06631944 /* LoveNoteWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3C3ED1CA138DCF63F3338FF3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D0CA17E5CFC438E9FAACC238 /* DrawingTests.swift in Sources */,
+				5B80997D1EEF677F8229380F /* TwoPhonesTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		63026095235F044F352977F2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				42FEAC3E7AF792BFBAB17573 /* JourneyTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		767DE9BF27781C84B7754F2F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D8839CF1803AA46F5FD5A1E /* AppEnvironment.swift in Sources */,
+				2A5154B3914EB764835AEACB /* DeviceCredential.swift in Sources */,
+				7FD6274AA33B6874C79D7817 /* FeedClient.swift in Sources */,
+				B891832AA77344EE7B45F133 /* SharedModels.swift in Sources */,
+				B6D8250F7EF5EA8F64197DFF /* SharedStore.swift in Sources */,
+				F25CD62BBAD32F0690FAB525 /* NotificationService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C68887D7BA780C59B8CBA1BA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DC0F2C605D108A51CB96D9D6 /* AppEnvironment.swift in Sources */,
+				8421EA6AA640BDE99CAB8DB7 /* DeviceCredential.swift in Sources */,
+				3A135A7CBD660E9AB24D698A /* FeedClient.swift in Sources */,
+				4A789DD85A7E55FB967ED2AA /* NoteFace.swift in Sources */,
+				72481F30E373C7F72997412A /* SharedModels.swift in Sources */,
+				AAFC592074B4ACE9ABEBE9D3 /* SharedStore.swift in Sources */,
+				018A521FDD31205051D00710 /* Theme.swift in Sources */,
+				DCF857092DF47DC719ABC98F /* Components.swift in Sources */,
+				F4128CD3E2ACED36D9D3525F /* AppModel.swift in Sources */,
+				B08074464414A24A967441A6 /* AppleSignIn.swift in Sources */,
+				174734D5CFC37520C4C4B96A /* Backend.swift in Sources */,
+				CBDC18A470B3758047EC37EA /* CoupleSpace.swift in Sources */,
+				8EAD5463CBBBDD8CAC6A5E95 /* LiveCanvas.swift in Sources */,
+				DA805DDEBE779AFA77D4AB14 /* LoveNoteApp.swift in Sources */,
+				1378CCD2571497694491F583 /* Models.swift in Sources */,
+				FEACBB2F0436264DE407A936 /* Outbox.swift in Sources */,
+				E15FDF11B178FADBD6A02987 /* DrawingModel.swift in Sources */,
+				504257DA840F476D2CBD9BF2 /* InkCanvasView.swift in Sources */,
+				33321442861114A42AC7EAF6 /* InkModels.swift in Sources */,
+				6E73DEDC5B05538861E84F25 /* InkRenderer.swift in Sources */,
+				B8303F5E7FB5E1D63793BDEB /* DrawingScreen.swift in Sources */,
+				B19DBBE74BDCB23A3EBA56E0 /* GalleryView.swift in Sources */,
+				0C1E0BFB7A8109179D6995A6 /* HomeView.swift in Sources */,
+				A00025CBE7D0C11C2705C24B /* PairingView.swift in Sources */,
+				4189F99A89FFB2D6DA85EA56 /* ProfileView.swift in Sources */,
+				382B657164B3075D3506EF94 /* RootView.swift in Sources */,
+				2CE49696A89623E2E083063E /* SettingsView.swift in Sources */,
+				C267B05ABFA5033A01BF0F38 /* WidgetScreens.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2DA4572AF828AC27894258F7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = LoveNote;
+			target = D84DDC554922865AF87DFD8A /* LoveNote */;
+			targetProxy = 0A823FDD9560A00775F8624C /* PBXContainerItemProxy */;
+		};
+		61239E0750DE2D73310B4FAE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = LoveNoteNotifications;
+			target = 5ECAC30A3D828B06814232D3 /* LoveNoteNotifications */;
+			targetProxy = C7C3DDCF21576B6821F4D614 /* PBXContainerItemProxy */;
+		};
+		70ABCA1252F767211A60DF61 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = LoveNoteWidget;
+			target = 0B9F35BBEA66E89DBF373820 /* LoveNoteWidget */;
+			targetProxy = 43F6F51E9A1ADEA2278B3400 /* PBXContainerItemProxy */;
+		};
+		9050F6985D0A96467ADF3CCA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = LoveNote;
+			target = D84DDC554922865AF87DFD8A /* LoveNote */;
+			targetProxy = 16336ABB2A42C1E7AEBEF357 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		4AE66B7BF66694E18C9FEDA0 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				F324F846D19309CB2639A514 /* he */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		C4950B8430762EFD77AA0F73 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				1DC81069495AED4278866CB6 /* he */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		045C604AE4CBBC9975D7580A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = NotificationService/NotificationService.entitlements;
+				INFOPLIST_FILE = NotificationService/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LN_BUNDLE_ID).notifications";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		18C06352F5616CCCDADCC131 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 420C7003B94F192B23A190AA /* LoveNote.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		280751B31A18E97A04ED5630 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LN_BUNDLE_ID).tests";
+				SDKROOT = iphoneos;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LoveNote.app/LoveNote";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		2D1FBFB14B9E3E0832AFB08C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 420C7003B94F192B23A190AA /* LoveNote.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		51BEE329ED3A72612469E145 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Widget/LoveNoteWidget.entitlements;
+				INFOPLIST_FILE = Widget/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LN_BUNDLE_ID).widget";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		53AC798A6C9881FA36D6635D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = NotificationService/NotificationService.entitlements;
+				INFOPLIST_FILE = NotificationService/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LN_BUNDLE_ID).notifications";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		57644C65D663AF8312E0BEF9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LN_BUNDLE_ID).uitests";
+				SDKROOT = iphoneos;
+				TEST_TARGET_NAME = LoveNote;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		93D327DE335238FA8E5B5F9C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LN_BUNDLE_ID).uitests";
+				SDKROOT = iphoneos;
+				TEST_TARGET_NAME = LoveNote;
+			};
+			name = Debug;
+		};
+		970D764602174343547EAEC9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = App/LoveNote.entitlements;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LN_BUNDLE_ID)";
+				PRODUCT_NAME = LoveNote;
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A683AF9A074C583A1FB307F8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LN_BUNDLE_ID).tests";
+				SDKROOT = iphoneos;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LoveNote.app/LoveNote";
+			};
+			name = Debug;
+		};
+		BCA872A016244CA3DD628DE2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = App/LoveNote.entitlements;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LN_BUNDLE_ID)";
+				PRODUCT_NAME = LoveNote;
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		ED7085342FBE09282B3594EF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Widget/LoveNoteWidget.entitlements;
+				INFOPLIST_FILE = Widget/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LN_BUNDLE_ID).widget";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1DDBDDFD1B07D67C2FF6C8F8 /* Build configuration list for PBXNativeTarget "LoveNote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				970D764602174343547EAEC9 /* Release */,
+				BCA872A016244CA3DD628DE2 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2985F100FE350502C04B710E /* Build configuration list for PBXNativeTarget "LoveNoteUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				57644C65D663AF8312E0BEF9 /* Release */,
+				93D327DE335238FA8E5B5F9C /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		59DC5A6CB0155CBF6B99409B /* Build configuration list for PBXNativeTarget "LoveNoteTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				280751B31A18E97A04ED5630 /* Release */,
+				A683AF9A074C583A1FB307F8 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6607CC23CBE495DCA54C57FD /* Build configuration list for PBXNativeTarget "LoveNoteWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ED7085342FBE09282B3594EF /* Release */,
+				51BEE329ED3A72612469E145 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C34865C6A43802FE2790AEB6 /* Build configuration list for PBXNativeTarget "LoveNoteNotifications" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				53AC798A6C9881FA36D6635D /* Release */,
+				045C604AE4CBBC9975D7580A /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F612EBCA735AECFDAA2DF475 /* Build configuration list for PBXProject "LoveNote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2D1FBFB14B9E3E0832AFB08C /* Debug */,
+				18C06352F5616CCCDADCC131 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		741A7041C23E1D395E2C6F5B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = exactVersion;
+				version = 13.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3F69BFEA932B143910C3BC95 /* FirebaseDatabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 741A7041C23E1D395E2C6F5B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseDatabase;
+		};
+		A62ED46A1359C8327F70EEE3 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 741A7041C23E1D395E2C6F5B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+		CA8F2DE1085A07191FEBBD8B /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 741A7041C23E1D395E2C6F5B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		EA93DFE7DB7165B1B7A59096 /* FirebaseFunctions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 741A7041C23E1D395E2C6F5B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFunctions;
+		};
+		ED173FBD3F2F93F78E766711 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 741A7041C23E1D395E2C6F5B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 48F8352A2DB4026F863301FA /* Project object */;
+}

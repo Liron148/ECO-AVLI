@@ -1,0 +1,12 @@
+{
+  "name": "lovenote-backend-tests",
+  "private": true,
+  "scripts": {
+    "prep": "node prepare.js",
+    "test": "node prepare.js && cd .. && DATABASE_URL=https://demo-lovenote-default-rtdb.firebaseio.com firebase emulators:exec --project demo-lovenote --only auth,database,storage,functions \"node --test --test-concurrency=1 tests/lovenote.test.js\""
+  },
+  "devDependencies": {
+    "firebase": "^13.5.1",
+    "firebase-tools": "^16.0.1"
+  }
+}

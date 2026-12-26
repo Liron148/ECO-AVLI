@@ -1,0 +1,116 @@
+import XCTest
+
+/// Drives the real app through its main journey. The partner is a script (firebase/tests/partner.js)
+/// with its own account, connected to the same local Firebase emulators.
+final class JourneyTests: XCTestCase {
+    private let app = XCUIApplication()
+
+    private func shot(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    private func tap(_ element: XCUIElement, _ timeout: TimeInterval = 25, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(element.waitForExistence(timeout: timeout), "missing \(element)", file: file, line: line)
+        element.tap()
+    }
+
+    func testPairDrawSendReceive() throws {
+        guard let code = ProcessInfo.processInfo.environment["LN_PARTNER_CODE"] else { throw XCTSkip("partner script is not running") }
+        continueAfterFailure = false
+        app.launchEnvironment["LN_EMULATOR_HOST"] = "127.0.0.1"
+        app.launch()
+
+        XCTAssertTrue(app.buttons["test-sign-in"].waitForExistence(timeout: 40))
+        shot("01-sign-in")
+        app.buttons["test-sign-in"].tap()
+
+        let name = app.textFields["name-field"]
+        tap(name)
+        name.typeText("Dani")
+        shot("02-profile")
+        tap(app.buttons["המשך"])
+
+        tap(app.buttons["יצירת קוד הזמנה"])
+        XCTAssertTrue(app.staticTexts["my-code"].waitForExistence(timeout: 25))
+        shot("03-pairing")
+        let field = app.textFields["code-field"]
+        tap(field)
+        field.typeText(code)
+        tap(app.buttons["join-button"])
+
+        XCTAssertTrue(app.buttons["new-note"].waitForExistence(timeout: 30))
+        shot("04-home-empty")
+
+        // Draw and send
+        app.buttons["new-note"].tap()
+        let note = app.otherElements["note-surface"].firstMatch
+        XCTAssertTrue(note.waitForExistence(timeout: 10))
+        func draw(_ points: [(Double, Double)]) {
+            for (a, b) in zip(points, points.dropFirst()) {
+                note.coordinate(withNormalizedOffset: CGVector(dx: a.0, dy: a.1))
+                    .press(forDuration: 0.02, thenDragTo: note.coordinate(withNormalizedOffset: CGVector(dx: b.0, dy: b.1)), withVelocity: .fast, thenHoldForDuration: 0)
+            }
+        }
+        app.buttons["אדום לב"].tap()
+        draw([(0.50, 0.72), (0.22, 0.42), (0.34, 0.22), (0.50, 0.36), (0.66, 0.22), (0.78, 0.42), (0.50, 0.72)])
+        app.buttons["tool-pencil"].tap()
+        app.buttons["סגול"].tap()
+        draw([(0.15, 0.84), (0.85, 0.80)])
+        app.buttons["tool-marker"].tap()
+        app.buttons["כתום"].tap()
+        draw([(0.15, 0.92), (0.85, 0.90)])
+        tap(app.buttons["מדבקה"])
+        shot("05-stickers")
+        tap(app.buttons["לילה טוב"])
+        shot("06-drawing")
+        tap(app.buttons["זמן שליחה"])
+        XCTAssertTrue(app.buttons["סיום"].waitForExistence(timeout: 5))
+        shot("07-timing")
+        app.buttons["סיום"].tap()
+        tap(app.buttons["send"])
+        usleep(450_000)
+        shot("08-sending")
+
+        // The partner script answers with its own drawing once it has received ours.
+        let received = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Noa'")).firstMatch
+        XCTAssertTrue(received.waitForExistence(timeout: 40), "the partner's note arrives by itself")
+        sleep(2)
+        shot("09-home-received")
+        tap(app.buttons["לב"])
+        shot("10-reacted")
+
+        tap(app.buttons["draw-together"])
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'ציור משותף'")).firstMatch.waitForExistence(timeout: 25))
+        sleep(3)
+        shot("11-live")
+        app.buttons["סגירה"].tap()
+
+        tap(app.buttons["גלריית זיכרונות"])
+        sleep(2)
+        shot("12-gallery")
+        app.navigationBars.buttons.firstMatch.tap()
+        tap(app.buttons["הגדרות"])
+        sleep(1)
+        shot("13-settings")
+        tap(app.buttons["עיצוב הפתק במסך הבית"])
+        sleep(1)
+        shot("14-widget-style")
+        app.navigationBars.buttons.firstMatch.tap()
+        tap(app.buttons["איך מוסיפים למסך הבית"])
+        sleep(1)
+        shot("15-guide")
+
+        XCUIDevice.shared.appearance = .dark
+        app.navigationBars.buttons.firstMatch.tap()
+        app.navigationBars.buttons.firstMatch.tap()
+        sleep(1)
+        shot("16-home-dark")
+        app.buttons["new-note"].tap()
+        sleep(1)
+        shot("17-drawing-dark")
+        XCUIDevice.shared.appearance = .light
+    }
+}

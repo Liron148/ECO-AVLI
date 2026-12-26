@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// "coupleId" is a signed custom claim that only the server (Cloud Functions) can set,
+// at the moment two people are paired. A stranger can never hold it.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isMember(cid) {
+      return request.auth != null && request.auth.token.coupleId == cid;
+    }
+    // Overwriting an existing file also counts as "create", so the resource must not exist yet.
+    function isNoteImage() {
+      return resource == null
+          && request.resource.size < 3 * 1024 * 1024
+          && request.resource.contentType == 'image/png';
+    }
+
+    // Delivered notes: both partners read, nobody can overwrite.
+    match /couples/{cid}/notes/{file} {
+      allow get: if isMember(cid);
+      allow create: if isMember(cid) && isNoteImage() && file.matches('[A-Za-z0-9_-]{8,64}[.]png');
+    }
+
+    // Scheduled / surprise notes: only their author can see them until the server delivers them.
+    match /couples/{cid}/pending/{uid}/{file} {
+      allow get: if isMember(cid) && request.auth.uid == uid;
+      allow create: if isMember(cid) && request.auth.uid == uid && isNoteImage()
+                    && file.matches('[A-Za-z0-9_-]{8,64}[.]png');
+    }
+  }
+}
