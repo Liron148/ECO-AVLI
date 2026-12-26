@@ -9,6 +9,7 @@ struct PairingView: View {
     @State private var scanning = false
     @State private var message: String?
     @State private var joining = false
+    @State private var confirmsDelete = false
     @FocusState private var typing: Bool
 
     var body: some View {
@@ -26,8 +27,8 @@ struct PairingView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
-                        AsyncButton { try await model.signOut() } label: { Text("התנתקות") }
-                        AsyncButton(role: .destructive) { try await model.deleteAccount() } label: { Text("מחיקת החשבון") }
+                        Button("התנתקות") { run { try await model.signOut() } }
+                        Button("מחיקת החשבון", role: .destructive) { confirmsDelete = true }
                     } label: { Image(systemName: "ellipsis.circle") }
                         .accessibilityLabel("אפשרויות")
                 }
@@ -39,7 +40,10 @@ struct PairingView: View {
                 redeem(code)
             }
         }
-        .alert("החיבור לא הושלם", isPresented: .constant(message != nil)) {
+        .confirmationDialog("למחוק את החשבון?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+            Button("מחיקת החשבון", role: .destructive) { run { try await model.deleteAccount() } }
+        } message: { Text("אי אפשר לשחזר חשבון שנמחק.") }
+        .alert("לא הצלחנו", isPresented: .constant(message != nil)) {
             Button("הבנתי") { message = nil }
         } message: { Text(message ?? "") }
         .onAppear(perform: useLink)
@@ -112,6 +116,12 @@ struct PairingView: View {
         Task {
             defer { joining = false }
             do { try await model.redeem(code) } catch { message = LoveError.message(error) }
+        }
+    }
+
+    private func run(_ action: @escaping () async throws -> Void) {
+        Task {
+            do { try await action() } catch is CancellationError {} catch { message = LoveError.message(error) }
         }
     }
 

@@ -194,7 +194,7 @@ private struct NoteSurface: View {
             GeometryReader { proxy in
                 let unit = proxy.size.width / NoteCanvas.side
                 ZStack {
-                    InkCanvas(model: model)
+                    InkCanvas(model: model, document: model.document, base: model.base, partner: model.partnerStroke)
                     ForEach(model.document.items) { item in
                         ItemView(item: item, unit: unit, pixelsPerUnit: unit * displayScale, model: model)
                     }

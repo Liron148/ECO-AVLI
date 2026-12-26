@@ -191,6 +191,10 @@ final class InkCanvasUIView: UIView {
 
 struct InkCanvas: UIViewRepresentable {
     var model: DrawingModel
+    // Read in the parent's body, so every change triggers `updateUIView`.
+    var document: DrawingDocument
+    var base: UIImage?
+    var partner: InkStroke?
 
     func makeUIView(context: Context) -> InkCanvasUIView {
         let view = InkCanvasUIView()
@@ -202,6 +206,6 @@ struct InkCanvas: UIViewRepresentable {
     }
 
     func updateUIView(_ view: InkCanvasUIView, context: Context) {
-        view.update(document: model.document, base: model.base, partner: model.partnerStroke)
+        view.update(document: document, base: base, partner: partner)
     }
 }
