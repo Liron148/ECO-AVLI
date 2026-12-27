@@ -127,6 +127,8 @@ input.f{width:100%;height:52px;border:2px solid var(--line);border-radius:16px;b
 <symbol id="gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
 <symbol id="hrt" viewBox="0 0 24 24"><path d="M12 20C5 15.500 3 12 3 8.700 3 4.500 9.500 3 12 7.500 14.500 3 21 4.500 21 8.700c0 3.300-2 6.800-9 11.300Z"/></symbol>
 </defs></svg>
+<p id="boot" style="margin:auto;padding:24px;text-align:center;overflow-wrap:anywhere">LoveNote נטען…</p>
+<script>addEventListener('error',e=>{const b=document.getElementById('boot');if(b.hidden)return;b.textContent='משהו השתבש. כדאי לצלם את המסך ולשלוח. '+(e.message||'')+' '+(e.lineno||'')})</script>
 <section id="setup" class="screen" hidden><div class="wrap">
 <div id="logo"><svg viewBox="0 0 100 100"><path d="M51.500 93C33 78 7 60 6 36 5.500 19 16 8 30 8c11 0 19 9 20.500 22C53 15 62 5 74 5.500 88 6 95.500 18 94.500 34 93 59 68 80 47 96.500"/></svg></div>
 <h1>פתק קטן, ישר למסך הבית</h1>
@@ -293,10 +295,13 @@ function onPaper(img,paper,px){const[k,g]=sheetOf(px);g.fillStyle=(PAPER[paper]|
 function pictures(){const px=800,[k,g]=sheetOf(px);g.scale(px/N,px/N);if(baseImg)g.drawImage(baseImg,0,0,N,N);for(const e of doc.els)paint(g,e);return{img:b64(k,'image/png'),pic:b64(onPaper(k,doc.paper,600),'image/jpeg',.86)}}
 
 // ---- talking to Scriptable (core.js). In a plain browser everything stays in localStorage.
-const BOOT=/*BOOT*/null,queue=[],asked=new Map();let waiting=null,asks=0;
-window.nextMessage=done=>{if(queue.length)done(queue.shift());else waiting=done};
-window.nativeReply=(id,r)=>{const f=asked.get(id);asked.delete(id);if(f)r.ok?f[0](r.value):f[1](new Error('native'))};
-function native(action,data){if(!BOOT)return Promise.reject(new Error('browser'));return new Promise((ok,no)=>{const id=++asks;asked.set(id,[ok,no]);const m=JSON.stringify({id,action,data});if(waiting){const w=waiting;waiting=null;w(m)}else queue.push(m)})}
+const BOOT=/*BOOT*/null,queue=[],asked=new Map();let asks=0,ringing=0,viaFrame=true,bell=null;
+// A hidden frame rings without disturbing the page. If it goes unheard, the whole page rings instead, which can cut
+// open connections in WebKit, so those are renewed.
+window.takeMessages=()=>{clearTimeout(ringing);ringing=0;return JSON.stringify(queue.splice(0))};
+window.nativeReply=all=>{for(const r of all){const f=asked.get(r.id);asked.delete(r.id);if(f)r.ok?f[0](r.value):f[1](new Error('native'))}};
+function ring(){if(!queue.length){ringing=0;return}const u='https://lovenote.invalid/ring?'+Date.now();if(viaFrame){bell?.remove();bell=document.createElement('iframe');bell.hidden=true;bell.src=u;document.body.append(bell);ringing=setTimeout(()=>{viaFrame=false;ring()},2500)}else{location.href=u;ringing=setTimeout(ring,3000);setTimeout(()=>{if(cfg){listen();sync();flush()}},600)}}
+function native(action,data){if(!BOOT)return Promise.reject(new Error('browser'));return new Promise((ok,no)=>{const id=++asks;asked.set(id,[ok,no]);queue.push({id,action,data});if(!ringing)ringing=setTimeout(ring,30);setTimeout(()=>{if(asked.delete(id))no(new Error('slow'))},8000)})}
 function keep(name,value){if(BOOT)native('store',{name,value}).catch(()=>{});else try{localStorage.setItem('ln-'+name,JSON.stringify(value))}catch{}}
 function kept(name){if(BOOT)return BOOT.store[name];try{return JSON.parse(localStorage.getItem('ln-'+name))}catch{return null}}
 let cfg=BOOT?BOOT.config:kept('config');
@@ -306,17 +311,17 @@ function saveConfig(){if(BOOT)native('config',cfg).catch(()=>toast('ההגדרו
 const other=()=>cfg.me==='a'?'b':'a';
 function link(path,q='',at=cfg){const u=new URL(at.db);u.pathname=`/rooms/${at.key}${path?'/'+path:''}.json`;for(const[k,v]of new URLSearchParams(q))u.searchParams.set(k,v);return u.href}
 async function call(path,{method='GET',body,q,at}={}){const stop=new AbortController(),t=setTimeout(()=>stop.abort(),25000);
-  try{const r=await fetch(link(path,q,at),{method,signal:stop.signal,body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw Object.assign(new Error('server'),{status:r.status});return await r.json()}finally{clearTimeout(t)}}
+  try{const r=await fetch(link(path,q,at),{method,signal:stop.signal,body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw Object.assign(new Error('server'),{status:r.status});const t=await r.text();return t?JSON.parse(t):null}finally{clearTimeout(t)}}
 
 let outbox=kept('outbox')||[],got=kept('seen'),names={},reacts={},sending=false,sentMine=null;
 const HEART=['❤️','🥹','😘','😂'];
 const stamp=at=>{const d=new Date(at),n=new Date(),t=d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===n.toDateString()?t:d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})+' '+t};
 let toastT=0;function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,3600)}
-function screen(id){for(const x of document.querySelectorAll('.screen'))x.hidden=x.id!==id;if(id==='draw')fit()}
+function screen(id){$('boot').hidden=true;for(const x of document.querySelectorAll('.screen'))x.hidden=x.id!==id;if(id==='draw')fit()}
 
 async function flush(){if(sending||!outbox.length||!cfg)return;sending=true;
   try{while(outbox.length){const n=outbox[0],{id,at,paper}=n,by=cfg.me,name=cfg.name;
-    await call('',{method:'PATCH',q:'print=silent',body:{['notes/'+id]:{img:n.img},['idx/'+id]:{by,at,paper},['last/'+by]:{id,at,name,paper},['pic/'+by]:{id,at,name,paper,img:n.pic}}}).catch(e=>{if(!(e instanceof SyntaxError))throw e});
+    await call('',{method:'PATCH',q:'print=silent',body:{['notes/'+id]:{img:n.img},['idx/'+id]:{by,at,paper},['last/'+by]:{id,at,name,paper},['pic/'+by]:{id,at,name,paper,img:n.pic}}});
     outbox.shift();keep('outbox',outbox);sentMine={id,at}}
     toast('הפתק נשלח ❤️')}catch(e){if(e.status)toast('השרת לא קיבל את הפתק. ננסה שוב.')}
   sending=false;home()}

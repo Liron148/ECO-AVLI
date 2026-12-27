@@ -1,14 +1,17 @@
 // Two simulated iPhones run the exact text people paste into Scriptable, with a stand-in for the
 // Scriptable API, against the real Firebase database emulator and the real rules.json.
 // Run: node two-phones.js   (needs Java, Playwright and the emulator jar; see JAR below)
+// BROWSER=webkit runs it in Safari's engine; RING=page also tests the fallback used if hidden frames go unheard.
 const fs = require('fs'), path = require('path'), os = require('os'), assert = require('assert');
 const { spawn } = require('child_process');
-const { chromium } = require('playwright');
+const engine = require('playwright')[process.env.BROWSER || 'chromium'];
 const FREE = path.join(__dirname, '..'), OUT = process.env.OUT || fs.mkdtempSync(path.join(os.tmpdir(), 'ln-'));
 const dir = path.join(os.homedir(), '.cache/firebase/emulators');
 const JAR = process.env.JAR || path.join(dir, fs.readdirSync(dir).find((f) => f.startsWith('firebase-database')));
-const PORT = 9017, DB = `http://127.0.0.1:${PORT}/?ns=free`, HOST = DB.split('/?')[0];
+const PORT = Number(process.env.PORT || 9017), DB = `http://127.0.0.1:${PORT}/?ns=free`, HOST = DB.split('/?')[0];
 const AsyncFunction = (async () => {}).constructor;
+// WebKit refuses the plain-http emulator from an https page; the real database is https.
+const HOME = `${process.env.BROWSER === 'webkit' ? 'http' : 'https'}://lovenote.invalid/`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const until = async (what, f, ms = 12000) => { const end = Date.now() + ms; let v; while (!(v = await f())) { if (Date.now() > end) throw new Error('timed out: ' + what); await sleep(60); } return v; };
 
@@ -28,16 +31,19 @@ class Phone {
       ListWidget: class { constructor() { return recorder('widget'); } }, Color: class { constructor(h) { this.h = h; } }, Size: class {}, Font: { semiboldSystemFont: () => 1, systemFont: () => 1 },
       Notification: class { async schedule() { phone.notes.push(this); } }, URLScheme: { forRunningScript: () => 'scriptable:///run/LoveNote' },
       Script: { setWidget: (w) => { widget = w; }, complete() {} },
+      Timer: { schedule: (ms, repeats, f) => setTimeout(f, ms) }, logError: (e) => phone.errors.push('script: ' + e),
       WebView: class {
         async loadHTML(html) {
           phone.context = await phone.browser.newContext({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, locale: 'he-IL', timezoneId: 'Asia/Jerusalem', colorScheme: phone.dark ? 'dark' : 'light' });
           phone.page = await phone.context.newPage(); phone.errors = []; phone.page.setDefaultTimeout(8000);
           phone.page.on('pageerror', (e) => phone.errors.push(String(e)));
-          await phone.page.route('https://lovenote.invalid/', (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: html }));
-          await phone.page.goto('https://lovenote.invalid/');
+          await phone.page.route(HOME, (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: html }));
+          await phone.page.route('https://lovenote.invalid/ring*', (r) => { if (process.env.RING !== 'page' || !r.request().frame().parentFrame()) assert.equal(this.shouldAllowRequest({ url: r.request().url() }), false); return r.fulfill({ status: 204 }); });
+          await phone.page.goto(HOME);
         }
-        present() { return new Promise((r) => { phone.close = async () => { r(); await sleep(30); await phone.context.close(); phone.context = null; }; phone.opened(); }); }
-        evaluateJavaScript(js, callback) { return phone.page.evaluate(callback ? `new Promise((completion) => { ${js} })` : js).catch(() => null); }
+        present() { return new Promise((r) => { phone.visible = false; setTimeout(() => { phone.visible = true; }, 500); phone.close = async () => { r(); await sleep(300); await phone.context.close(); phone.context = null; }; phone.opened(); }); }
+        // The real app goes black when this is used before the page is shown or left pending.
+        evaluateJavaScript(js, callback) { assert(phone.visible && !callback, 'evaluated too early, or left pending'); return phone.page.evaluate(js); }
       },
     };
     const opened = new Promise((r) => { this.opened = r; });
@@ -61,15 +67,17 @@ const api = async (p, o) => { const r = await fetch(`${HOST}/${p}.json?ns=free`,
 
 (async () => {
   const java = spawn(process.env.JAVA_HOME ? process.env.JAVA_HOME + '/bin/java' : 'java', ['-jar', JAR, '--port', PORT, '--host', '127.0.0.1'], { stdio: 'ignore' });
-  let browser; const ok = (t) => console.log('ok  ' + t);
+  const browsers = []; const ok = (t) => console.log('ok  ' + t);
   try {
     await until('emulator', () => fetch(`${HOST}/.json?ns=free`).then(() => true, () => false), 40000);
-    browser = await chromium.launch({ args: ['--disable-features=BlockInsecurePrivateNetworkRequests,LocalNetworkAccessChecks'] });
+    // One browser each, like two devices: a shared one also shares its limit of open connections.
+    const launch = () => engine.launch(process.env.BROWSER === 'webkit' ? {} : { args: ['--disable-features=BlockInsecurePrivateNetworkRequests,LocalNetworkAccessChecks'] });
+    browsers.push(await launch(), await launch());
     const loader = fs.readFileSync(path.join(FREE, 'loader.js'), 'utf8');
     const m = { exports: {} }; new Function('module', 'FileManager', fs.readFileSync(path.join(FREE, 'core.js'), 'utf8'))(m, { local: () => ({}) });
     assert.equal(loader, m.exports.loaderText('')); ok('loader.js is what core.js generates');
 
-    const dani = new Phone('Dani', browser), noa = new Phone('Noa', browser); noa.dark = true;
+    const dani = new Phone('Dani', browsers[0]), noa = new Phone('Noa', browsers[1]); noa.dark = true;
     let d = await dani.run(loader); await dani.shot('01-start');
     assert(JSON.stringify((await dani.run(loader, 'small')).kids).includes('להתחבר')); ok('widget before setup asks to connect');
 
@@ -93,6 +101,7 @@ const api = async (p, o) => { const r = await fetch(`${HOST}/${p}.json?ns=free`,
     let n = await noa.run(dani.clip); await n.waitForSelector('#s-name:visible'); await n.fill('#name', 'נועה'); await n.click('#s-name .main');
     await n.waitForSelector('#main:visible'); await until('names', async () => (await n.textContent('#names')).includes('Dani'));
     await until('names', async () => (await d.textContent('#names')).includes('נועה')); await noa.shot('04-home-empty'); ok('one pasted message connects the partner');
+    await until('saved', () => noa.keys.size === 1);
     assert(JSON.stringify((await noa.run(dani.clip, 'small')).kids).includes('הראשון'));
 
     // Dani -> Noa
@@ -126,8 +135,10 @@ const api = async (p, o) => { const r = await fetch(`${HOST}/${p}.json?ns=free`,
 
     await d.click('#o-set'); await d.click('#erase'); await d.click('#erase'); await until('erased', async () => !(await api(`rooms/${cfg.key}/notes`)).body); await until('gone', () => n.locator('#gotimg').isHidden()); ok('erasing clears both phones');
     await d.click('#o-set'); await d.click('#leave'); await d.click('#leave'); await d.waitForSelector('#s-choose:visible'); await until('forgotten', () => !dani.keys.size); ok('disconnecting forgets the key');
-    assert.deepEqual([...dani.errors, ...noa.errors], []); ok('no page errors');
+    // Ringing with the whole page cuts requests in WebKit by design; they are sent again.
+    const cut = (e) => process.env.RING === 'page' && /due to access control checks/.test(e);
+    assert.deepEqual([...dani.errors, ...noa.errors].filter((e) => !cut(e)), []); ok('no page errors');
     for (const p of [dani, noa]) { const x = await p.page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]); assert(x[0] <= x[1]); await p.close(); }
     console.log('ALL PASSED', OUT);
-  } catch (e) { console.log('FAILED', e.stack); process.exitCode = 1; } finally { await browser?.close(); java.kill(); }
+  } catch (e) { console.log('FAILED', e.stack); process.exitCode = 1; } finally { for (const b of browsers) await b.close(); java.kill(); }
 })();

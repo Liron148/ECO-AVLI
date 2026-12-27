@@ -3,6 +3,7 @@
 // a copy for when there is no connection. `module` is provided by that script.
 const BASE = 'https://raw.githubusercontent.com/Liron148/ECO-AVLI/refs/heads/claude/gifted-sagan-kstvcs/lovenote/free/';
 const KEY = 'lovenote-config';
+const PAGE = 'https://lovenote.invalid/';
 
 /** The script a person pastes into Scriptable. Free of characters that chat apps treat as formatting. */
 function loaderText(invite) {
@@ -39,7 +40,7 @@ Script.complete();
 
 const fm = FileManager.local();
 const file = (name) => fm.joinPath(fm.joinPath(fm.documentsDirectory(), 'lovenote'), name);
-const read = (name) => { try { return JSON.parse(fm.readString(file(name))); } catch (e) { return null; } };
+const read = (name) => { if (!fm.fileExists(file(name))) return null; try { return JSON.parse(fm.readString(file(name))); } catch (e) { return null; } };
 const write = (name, value) => fm.writeString(file(name), JSON.stringify(value));
 
 /** 'lovenote|b|https://….firebasedatabase.app|key' */
@@ -175,18 +176,37 @@ async function openApp(cfg, invite, page) {
     store: { draft: read('page-draft.json'), outbox: read('page-outbox.json'), seen: read('page-seen.json') },
   };
   const view = new WebView();
-  await view.loadHTML(page.replace('/*BOOT*/null', () => JSON.stringify(boot).replace(/</g, '\\u003c')), 'https://lovenote.invalid/');
-  let open = true;
-  const closed = view.present(true).then(() => { open = false; return null; });
-  while (open) {
-    // Waits until the page has something to say, or the person closes the window.
-    const text = await Promise.race([closed, view.evaluateJavaScript('window.nextMessage(completion)', true)]);
-    if (!open || !text) break;
-    const { id, action, data } = JSON.parse(text);
-    let reply = { ok: true };
-    try { reply.value = actions[action](data); } catch (e) { reply = { ok: false }; }
-    await view.evaluateJavaScript(`window.nativeReply(${id}, ${JSON.stringify(reply).replace(/</g, '\\u003c')}); 0`);
-  }
+  // The page "rings" by asking to open /ring; the request is refused and its messages are collected.
+  // Nothing may be evaluated before the page is on screen, and no evaluation may stay pending while
+  // it is: Scriptable then shows a black screen on recent iOS versions.
+  let shown = false, rung = false, busy = false;
+  const collect = async () => {
+    if (!shown || busy) return;
+    busy = true;
+    try {
+      while (rung) {
+        rung = false;
+        const replies = JSON.parse(await view.evaluateJavaScript('window.takeMessages()') || '[]').map(({ id, action, data }) => {
+          try { return { id, ok: true, value: actions[action](data) }; } catch (e) { return { id, ok: false }; }
+        });
+        if (replies.length) await view.evaluateJavaScript(`window.nativeReply(${JSON.stringify(replies).replace(/</g, '\\u003c')}); 0`);
+      }
+    } catch (e) { logError(e); }
+    busy = false;
+  };
+  view.shouldAllowRequest = (request) => {
+    if (!String(request.url).startsWith(PAGE + 'ring')) return true;
+    rung = true;
+    collect();
+    return false;
+  };
+  await view.loadHTML(page.replace('/*BOOT*/null', () => JSON.stringify(boot).replace(/</g, '\\u003c')), PAGE);
+  const closed = view.present(true);
+  Timer.schedule(800, false, () => { shown = true; collect(); });
+  await closed;
+  // Whatever the page still had to save when it was closed.
+  shown = rung = true;
+  await collect();
 }
 
 async function run({ invite, page }) {
