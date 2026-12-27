@@ -66,7 +66,7 @@ h2{font-size:18px;margin:0}
 #papers span{width:100%;height:60px;border-radius:16px;box-shadow:inset 0 0 0 1px #3b223026}
 #papers [aria-pressed=true] span{outline:3px solid var(--accent);outline-offset:2px}
 #wipe{width:100%;color:var(--accent)}
-.screen{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:var(--top,env(safe-area-inset-top));padding-bottom:env(safe-area-inset-bottom)}
 .wrap{width:100%;max-width:560px;margin:auto;padding:0 18px 22px}
 #setup{overflow:auto}#setup .wrap{display:grid;gap:14px;padding-top:26px}
 #setup h1,#setup h2{white-space:normal;direction:rtl;font:400 clamp(28px,8.4vw,38px)/1.1 Levin,cursive;text-align:center}
@@ -98,7 +98,7 @@ input.f{width:100%;height:52px;border:2px solid var(--line);border-radius:16px;b
 #none{text-align:center;color:var(--soft);padding:40px 0}
 #big span{border-radius:24px;margin-bottom:14px}
 .stackd{display:grid;gap:12px}
-#toast{position:fixed;z-index:5;inset-inline:18px;top:calc(62px + env(safe-area-inset-top));margin:auto;width:max-content;max-width:calc(100% - 36px);padding:12px 18px;border-radius:18px;background:#3b2230;color:#fff;text-align:center;animation:up .3s}
+#toast{position:fixed;z-index:5;inset-inline:18px;top:calc(62px + var(--top,env(safe-area-inset-top)));margin:auto;width:max-content;max-width:calc(100% - 36px);padding:12px 18px;border-radius:18px;background:#3b2230;color:#fff;text-align:center;animation:up .3s}
 .row{display:flex;gap:10px;align-items:center}.row button{flex:1;padding:0 8px}
 .fly{position:fixed;bottom:18%;width:30px;fill:var(--heart);pointer-events:none;animation:fly 1.9s ease-out both}
 @keyframes fly{0%{opacity:0;transform:none}15%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),-62vh) rotate(var(--r))}}
@@ -129,6 +129,7 @@ input.f{width:100%;height:52px;border:2px solid var(--line);border-radius:16px;b
 </defs></svg>
 <p id="boot" style="margin:auto;padding:24px;text-align:center;overflow-wrap:anywhere">LoveNote נטען…</p>
 <script>addEventListener('error',e=>{const b=document.getElementById('boot');if(b.hidden)return;b.textContent='משהו השתבש. כדאי לצלם את המסך ולשלוח. '+(e.message||'')+' '+(e.lineno||'')})</script>
+<div id="inset" aria-hidden="true" style="position:fixed;top:0;width:1px;height:env(safe-area-inset-top);visibility:hidden"></div>
 <section id="setup" class="screen" hidden><div class="wrap">
 <div id="logo"><svg viewBox="0 0 100 100"><path d="M51.500 93C33 78 7 60 6 36 5.500 19 16 8 30 8c11 0 19 9 20.500 22C53 15 62 5 74 5.500 88 6 95.500 18 94.500 34 93 59 68 80 47 96.500"/></svg></div>
 <h1>פתק קטן, ישר למסך הבית</h1>
@@ -403,6 +404,9 @@ $('s-name').onsubmit=e=>{e.preventDefault();const name=$('name').value.trim();if
 function enter(){screen('main');home();sync();listen();flush()}
 const good=d=>d&&PAPER[d.paper]&&Array.isArray(d.els);
 {const d=kept('draft');if(good(d))doc={base:null,...d}}
+// Scriptable floats its own two buttons over the top corners. When the safe area is only the status bar, leave room for them.
+const clear=e=>!e||e>=88||e===64?e:e+54;
+if(BOOT)new ResizeObserver(([x])=>document.documentElement.style.setProperty('--top',clear(x.contentRect.height)+'px')).observe($('inset'));
 const ro=new ResizeObserver(fit);ro.observe(note);ui();useBase();document.fonts.load('40px Levin','אב').then(()=>redraw(),()=>{});
 if(cfg&&cfg.name)enter();else if(BOOT?.invite){draftCfg=BOOT.invite;setup('s-name')}else setup('s-choose');
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();if(stream?.dead())listen();flush()}});
